@@ -4,57 +4,58 @@
 // Also reads corpus/quiz/ JSON files and bundles them into dist/quiz.json
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
-import { join, basename } from 'path';
+import { join } from 'path';
+import { readCorpusDir, inferMastery, MASTERY_LABELS, type MasteryLevel } from '../scripts/lib/corpus.js';
+import { scanAllExplainers } from '../scripts/lib/explainers.js';
 
-const CORPUS_DIR = join(import.meta.dirname, '..', 'corpus');
-const DIST_DIR = join(import.meta.dirname, '..', 'dist');
-
-function parseFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) return null;
-
-  const meta = {};
-  for (const line of match[1].split('\n')) {
-    const colonIdx = line.indexOf(':');
-    if (colonIdx === -1) continue;
-    const key = line.slice(0, colonIdx).trim();
-    let value = line.slice(colonIdx + 1).trim();
-
-    if (value.startsWith('[') && value.endsWith(']')) {
-      const inner = value.slice(1, -1).trim();
-      value = inner === '' ? [] : inner.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
-    }
-    meta[key] = value;
-  }
-
-  return { meta, body: match[2].trim() };
-}
-
-function readCorpusDir(subdir) {
-  const dir = join(CORPUS_DIR, subdir);
-  const files = readdirSync(dir).filter(f => f.endsWith('.md'));
-
-  return files.map(file => {
-    const content = readFileSync(join(dir, file), 'utf-8');
-    const parsed = parseFrontmatter(content);
-    if (!parsed) return null;
-    return { ...parsed.meta, body: parsed.body, source: `${subdir}/${file}` };
-  }).filter(Boolean);
-}
+const ROOT = join(import.meta.dirname, '..');
+const CORPUS_DIR = join(ROOT, 'corpus');
+const DIST_DIR = join(ROOT, 'dist');
+const GAMES_ROOT = join(ROOT, '..');
+const MUSIC_ROOT = join(GAMES_ROOT, '..', 'music');
+const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 
 function buildGraph(concepts, timeline) {
-  const nodes = concepts.map(c => ({
-    id: c.id,
-    title: c.title,
-    date: c.date,
-    tags: c.tags || [],
-    requires: c.requires || [],
-    relates: c.relates || [],
-    status: c.status || 'gap',
-    summary: c.summary || '',
-    type: 'concept',
-    source: c.source,
-  }));
+  // Gather evidence for mastery inference
+  const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT);
+  const quizConcepts = new Set<string>();
+  if (existsSync(QUIZ_DIR)) {
+    for (const file of readdirSync(QUIZ_DIR).filter(f => f.endsWith('.json'))) {
+      try {
+        const parsed = JSON.parse(readFileSync(join(QUIZ_DIR, file), 'utf-8'));
+        if (parsed.concept) quizConcepts.add(parsed.concept);
+      } catch { /* skip */ }
+    }
+  }
+
+  const nodes = concepts.map(c => {
+    const matchedExplainers = explainers.filter(e =>
+      e.title.toLowerCase() === c.title.toLowerCase() ||
+      e.title.toLowerCase().includes(c.id.toLowerCase()) ||
+      c.id.toLowerCase().includes(e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
+    );
+    const evidence = {
+      hasCorpusBody: (c.body || '').trim().length > 100,
+      hasExplainer: matchedExplainers.length > 0,
+      hasQuiz: quizConcepts.has(c.id),
+      explainerCount: matchedExplainers.length,
+    };
+    const mastery = inferMastery(c.status, evidence);
+
+    return {
+      id: c.id,
+      title: c.title,
+      date: c.date,
+      tags: c.tags || [],
+      requires: c.requires || [],
+      relates: c.relates || [],
+      status: MASTERY_LABELS[mastery],
+      mastery,
+      summary: c.summary || '',
+      type: 'concept',
+      source: c.source,
+    };
+  });
 
   for (const t of timeline) {
     nodes.push({
@@ -124,8 +125,8 @@ function buildQuiz() {
   return { questions: allQuestions, fileCount };
 }
 
-const concepts = readCorpusDir('concepts');
-const timeline = readCorpusDir('timeline');
+const concepts = readCorpusDir(CORPUS_DIR, 'concepts');
+const timeline = readCorpusDir(CORPUS_DIR, 'timeline');
 const graph = buildGraph(concepts, timeline);
 
 mkdirSync(DIST_DIR, { recursive: true });

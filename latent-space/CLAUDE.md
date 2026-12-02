@@ -14,7 +14,8 @@ Interactive AI/ML knowledge explorer — concept graph, timeline, quiz game. Per
 ## Conventions
 
 - Corpus files use YAML frontmatter (id, title, date, tags, requires/relates, status, summary)
-- Concept status: `gap` (unexplored), `learning` (in progress), `solid` (understood)
+- Mastery levels (0-3): `gap` (0, untouched), `learning` (1, started studying), `applied` (2, used in a project), `solid` (3, documented + quizzed + confident)
+- Mastery is inferred from evidence: corpus body, explainers, quizzes — not just the `status` field in frontmatter
 - Build: `npm run build` — generates `dist/graph.json` + copies static files
 - Deploy: `npm run deploy` — builds then copies `dist/` to music repo for GitHub Pages
 - No server-side code — everything runs in the browser

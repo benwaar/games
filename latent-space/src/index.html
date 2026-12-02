@@ -34,6 +34,7 @@
       <div id="tree-view" class="view active">
         <div id="graph-legend">
           <span class="legend-item"><span class="legend-dot status-solid"></span>Solid</span>
+          <span class="legend-item"><span class="legend-dot status-applied"></span>Applied</span>
           <span class="legend-item"><span class="legend-dot status-learning"></span>Learning</span>
           <span class="legend-item"><span class="legend-dot status-gap"></span>Gap</span>
           <span class="legend-item"><span class="legend-dot status-timeline"></span>Timeline</span>
@@ -53,7 +54,6 @@
           </select>
           <input type="month" id="timeline-custom-date" class="hidden" />
         </div>
-        <div id="timeline-recent"></div>
         <div id="timeline-list"></div>
       </div>
 
@@ -341,8 +341,9 @@
       const panel = document.getElementById('detail-panel');
       panel.classList.remove('hidden');
       document.getElementById('detail-title').textContent = d.title;
-      document.getElementById('detail-status').textContent = d.status || d.type;
-      document.getElementById('detail-status').className = `status-badge ${d.status || d.type}`;
+      const statusText = d.type === 'timeline' ? 'timeline' : (d.status || 'gap');
+      document.getElementById('detail-status').textContent = statusText;
+      document.getElementById('detail-status').className = `status-badge ${statusText}`;
       document.getElementById('detail-date').textContent = d.date;
       // === CONCEPT MASTERY ===
       document.getElementById('detail-mastery').innerHTML = d.type === 'concept' ? renderMasteryBar(d.id) : '';
@@ -362,27 +363,15 @@
     // Timeline
     function renderTimeline(data) {
       const events = [...data.nodes]
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .sort((a, b) => b.date.localeCompare(a.date));
 
       const list = document.getElementById('timeline-list');
-      list.innerHTML = events.map(e => `
-        <div class="timeline-entry ${e.type}" data-id="${e.id}">
-          <span class="timeline-date">${e.date}</span>
-          <span class="timeline-badge ${e.status || e.type}">${e.status || e.type}</span>
-          <h3>${e.title}</h3>
-          <p>${e.summary}</p>
-        </div>
-      `).join('');
+      list.innerHTML = events.map(renderTimelineEntry).join('');
 
-      // === WHATS NEW ===
       setupTimelineFilter(events);
-      renderRecentHighlights(events);
-      // === END WHATS NEW ===
     }
 
-    // === WHATS NEW ===
     function entryDateMonth(e) {
-      // date field format: "YYYY-MM" — treat as first of month for comparison
       return e.date && e.date.match(/^\d{4}-\d{2}$/) ? e.date + '-01' : null;
     }
 
@@ -403,7 +392,7 @@
         const daysAgo = parseInt(filterValue, 10);
         const d = new Date();
         d.setDate(d.getDate() - daysAgo);
-        cutoff = d.toISOString().slice(0, 7) + '-01'; // YYYY-MM-01
+        cutoff = d.toISOString().slice(0, 7) + '-01';
       } else if (filterValue === 'custom' && customDate) {
         cutoff = customDate + '-01';
       }
@@ -416,32 +405,6 @@
         : events;
 
       list.innerHTML = filtered.map(renderTimelineEntry).join('');
-    }
-
-    function renderRecentHighlights(events) {
-      const recent = [...events]
-        .filter(e => entryDateMonth(e))
-        .sort((a, b) => b.date.localeCompare(a.date))
-        .slice(0, 5);
-
-      const container = document.getElementById('timeline-recent');
-      if (recent.length === 0) { container.innerHTML = ''; return; }
-
-      container.innerHTML = `
-        <div class="timeline-recent-section">
-          <h2 class="timeline-recent-heading">Recent</h2>
-          ${recent.map(e => `
-            <div class="timeline-entry ${e.type} timeline-recent-entry" data-id="${e.id}">
-              <span class="timeline-date">${e.date}</span>
-              <span class="timeline-badge ${e.status || e.type}">${e.status || e.type}</span>
-              <span class="timeline-new-badge">NEW</span>
-              <h3>${e.title}</h3>
-              <p>${e.summary}</p>
-            </div>
-          `).join('')}
-        </div>
-        <div class="timeline-divider">All entries</div>
-      `;
     }
 
     function setupTimelineFilter(events) {
@@ -457,7 +420,6 @@
       select.addEventListener('change', refresh);
       customInput.addEventListener('change', refresh);
     }
-    // === END WHATS NEW ===
 
     // Quiz engine
     let selectedDifficulty = 'all';
