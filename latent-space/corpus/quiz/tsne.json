@@ -1,0 +1,27 @@
+{
+  "concept": "tsne",
+  "questions": [
+    {
+      "q": "What does t-SNE preserve when reducing high-dimensional data to 2D?",
+      "choices": [
+        "Global distances between all pairs of points",
+        "Local neighbourhood structure — nearby points in high-D stay nearby in 2D",
+        "The variance of each original dimension",
+        "The linear relationships between features"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why does t-SNE use a Student-t distribution in the low-dimensional space instead of a Gaussian?",
+      "choices": [
+        "To speed up computation on large datasets",
+        "To match the distribution of the original data",
+        "To avoid the crowding problem — the heavier tails allow medium-distance points to spread out rather than collapsing to the centre",
+        "Because Gaussians are not differentiable"
+      ],
+      "answer": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

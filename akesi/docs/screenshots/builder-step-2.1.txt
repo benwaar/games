@@ -1,0 +1,20 @@
+
+============================================================
+BUILD STEP — Phase 2: Game loop and rendering — character-cell arena, moving player, gravity, platform abstraction (platform.h). No ML yet.
+============================================================
+Exercise step: 2.1 — Fixed-point types
+Prompt: 43,527 chars, ~10,881 tokens | Chunks: 5 | Provider: ollama
+
+Generating with ollama...
+
+Extracted 1 file(s):
+  c: src/game.h
+  wrote: src/game.h (263 bytes)
+  compile: OK
+  checkpoint: 1/10 files match reference/src_2/, 4 missing, 5 differ
+  ticked: phase2_exercises.md step 2.1
+
+Success: 1 files written, compiles clean.
+Checkpoint: 1/10 files match reference/src_2/, 4 missing, 5 differ
+Exercise step ticked.
+Next: step 2.2 — Player and Game structs

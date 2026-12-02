@@ -1,0 +1,38 @@
+{
+  "concept": "wasm-deployment",
+  "questions": [
+    {
+      "q": "What does 'compile once, run anywhere' mean for WASM-deployed models?",
+      "choices": [
+        "The model only needs to be trained once and can then run on any dataset",
+        "A WASM binary targets a virtual machine that every modern browser ships, so the same file runs in Chrome, Firefox, and Safari",
+        "WASM models auto-update themselves across all devices",
+        "One training run produces models for all hardware platforms"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the most common path to deploy a PyTorch model via WASM in the browser?",
+      "choices": [
+        "Export the model to TorchScript, then compile with Emscripten",
+        "Export from PyTorch to ONNX, then run via onnxruntime-web with a WASM or WebGL backend",
+        "Convert model weights to base64 JSON and load them with fetch()",
+        "Rewrite the model in JavaScript and import it as an ES module"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why do WASM threads require cross-origin isolation headers (COOP/COEP)?",
+      "choices": [
+        "Threads need extra memory that must be allocated server-side",
+        "SharedArrayBuffer (required for WASM threads) was restricted to prevent Spectre attacks; COOP/COEP opt the page into the required security context",
+        "Cross-origin isolation speeds up WASM by bypassing the browser sandbox",
+        "COEP is needed to load ONNX models from a CDN"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

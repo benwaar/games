@@ -1,0 +1,38 @@
+{
+  "concept": "real-time-inference",
+  "questions": [
+    {
+      "q": "What latency range typically defines 'real-time' for audio and game applications?",
+      "choices": [
+        "Under 1 second",
+        "Under 20–50 ms, within a single audio buffer or game frame",
+        "Under 5 seconds, as long as the UI shows a spinner",
+        "Under 500 ms, the typical human reaction time"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why do real-time inference systems often run a 'warm-up' pass with dummy input before the live loop?",
+      "choices": [
+        "To test that the model loaded correctly from disk",
+        "The first inference is slow due to JIT compilation and memory allocation; warming up absorbs that cost before live use",
+        "Dummy inputs train the model on edge cases",
+        "It is required by WASM to initialise the threading model"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why is on-device inference preferred over server round-trips for real-time applications?",
+      "choices": [
+        "On-device models are always more accurate than server-hosted ones",
+        "Network latency adds unpredictable delay that breaks the real-time budget",
+        "Servers cannot run neural networks fast enough for real-time use",
+        "On-device inference avoids the need for ONNX export"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    }
+  ]
+}

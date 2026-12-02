@@ -1,0 +1,38 @@
+{
+  "concept": "lora",
+  "questions": [
+    {
+      "q": "What does LoRA stand for?",
+      "choices": [
+        "Large Output Representation Architecture",
+        "Low-Rank Adaptation",
+        "Learned Output Regularisation Approach",
+        "Layer-wise Optimised Retraining Algorithm"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "How does LoRA reduce the number of trainable parameters?",
+      "choices": [
+        "It prunes attention heads",
+        "It decomposes weight updates into two small low-rank matrices, leaving the original weights frozen",
+        "It uses 4-bit quantisation on all layers",
+        "It shares weights across transformer blocks"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the rank hyperparameter r in LoRA?",
+      "choices": [
+        "The number of transformer layers to adapt",
+        "The inner dimension of the low-rank decomposition — higher r means more parameters and expressiveness",
+        "The learning rate multiplier for the adapters",
+        "The number of attention heads to freeze"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

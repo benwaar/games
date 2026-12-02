@@ -1,0 +1,37 @@
+This step adds the game loop skeleton with a fixed-point timer. We define a 16.16 fixed-point type and a simple entity struct for the player.
+
+```c:src/game.h
+#ifndef GAME_H
+#define GAME_H
+
+typedef int fixed16;
+
+typedef struct {
+    fixed16 x;
+    fixed16 y;
+} Entity;
+
+void game_init(void);
+void game_tick(void);
+
+#endif
+```
+
+```c:src/game.c
+#include "game.h"
+#include "platform.h"
+
+static Entity player;
+
+void game_init(void) {
+    player.x = 0;
+    player.y = 0;
+}
+
+void game_tick(void) {
+    platform_clear();
+    platform_draw_char(player.x >> 8, player.y >> 8, '@');
+}
+```
+
+Next: run `make native` to verify the build, then add input handling in the next step.

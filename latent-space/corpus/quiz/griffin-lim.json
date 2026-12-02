@@ -1,0 +1,27 @@
+{
+  "concept": "griffin-lim",
+  "questions": [
+    {
+      "q": "What problem does the Griffin-Lim algorithm solve?",
+      "choices": [
+        "Compressing audio files for storage",
+        "Reconstructing audio from a magnitude spectrogram by estimating the missing phase",
+        "Converting stereo audio to mono",
+        "Aligning two audio signals in time"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why does each iteration of Griffin-Lim improve the phase estimate?",
+      "choices": [
+        "It uses a neural network to predict phase from magnitude",
+        "It applies a lowpass filter to remove phase artefacts",
+        "It enforces the STFT consistency constraint — a valid spectrogram must be self-consistent after inversion and re-transform",
+        "It averages the phase from multiple random starting points"
+      ],
+      "answer": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

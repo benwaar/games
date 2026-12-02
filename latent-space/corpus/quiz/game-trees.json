@@ -1,0 +1,38 @@
+{
+  "concept": "game-trees",
+  "questions": [
+    {
+      "q": "In minimax search, what does the maximising player do at each turn?",
+      "choices": [
+        "Pick the move that minimises the opponent's next best move",
+        "Pick the move with the highest evaluation score, assuming the opponent also plays optimally",
+        "Roll out random games and average the results",
+        "Prune branches below the current alpha value"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does alpha-beta pruning achieve compared to plain minimax?",
+      "choices": [
+        "It improves the quality of moves found by exploring deeper",
+        "It finds the same optimal move as minimax but skips branches that cannot affect the final decision",
+        "It replaces the evaluation function with a neural network",
+        "It increases the branching factor to explore more states"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why does Monte Carlo Tree Search (MCTS) scale better than minimax for games like Go?",
+      "choices": [
+        "MCTS always finds the optimal move in constant time",
+        "MCTS uses random rollouts and win-rate statistics rather than exhaustively evaluating every branch, handling very large branching factors",
+        "MCTS replaces the game tree with a neural network completely",
+        "MCTS does not need to simulate any games"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

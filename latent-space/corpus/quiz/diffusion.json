@@ -1,0 +1,38 @@
+{
+  "concept": "diffusion",
+  "questions": [
+    {
+      "q": "What is the core idea of a diffusion model?",
+      "choices": [
+        "It learns to compress data into a latent code",
+        "It gradually adds noise to data, then trains a network to reverse that process",
+        "It generates images pixel by pixel left to right",
+        "It applies attention over a database of training images"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is classifier-free guidance in diffusion models?",
+      "choices": [
+        "Training without a discriminator",
+        "A technique to steer generation toward a condition by mixing conditional and unconditional predictions",
+        "Removing the classifier head from the network",
+        "Using a frozen classifier to guide the denoising direction"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What does a latent diffusion model (e.g. Stable Diffusion) do differently from pixel-space diffusion?",
+      "choices": [
+        "It uses a GAN discriminator instead of a denoising network",
+        "It runs the diffusion process in a compressed latent space encoded by a VAE, reducing compute",
+        "It operates on audio instead of images",
+        "It skips the reverse diffusion steps entirely"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

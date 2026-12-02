@@ -1,0 +1,38 @@
+{
+  "concept": "gan",
+  "questions": [
+    {
+      "q": "What are the two networks in a GAN?",
+      "choices": [
+        "Encoder and decoder",
+        "Generator and discriminator — the generator creates samples, the discriminator distinguishes real from fake",
+        "Student and teacher",
+        "Policy and value networks"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is mode collapse in GAN training?",
+      "choices": [
+        "The discriminator collapses to always outputting 0.5",
+        "The generator learns to produce only a small variety of outputs, ignoring most of the data distribution",
+        "Training loss goes to zero too quickly",
+        "The generator and discriminator become desynchronised"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why is GAN training considered unstable?",
+      "choices": [
+        "GANs require more epochs than other models",
+        "The two-player minimax objective can oscillate rather than converge — the balance between G and D is delicate",
+        "GANs cannot be trained on GPUs",
+        "The discriminator always wins early in training"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

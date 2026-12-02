@@ -1,0 +1,32 @@
+# Python virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Unit test / coverage
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+/test_reports/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Project specific
+/replays/
+/logs/
+/data/
+/models/
+/results/
+saved_game.json

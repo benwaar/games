@@ -1,0 +1,38 @@
+{
+  "concept": "scaling-laws",
+  "questions": [
+    {
+      "q": "What do neural scaling laws describe?",
+      "choices": [
+        "How training speed scales with batch size",
+        "Predictable power-law relationships between model size, data, compute, and loss",
+        "The optimal learning rate for a given model size",
+        "How fine-tuning cost scales with dataset size"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What was the key finding of the Chinchilla scaling paper?",
+      "choices": [
+        "Larger models always outperform smaller ones regardless of data",
+        "Models were typically undertrained — for a compute budget, training a smaller model on more data is often optimal",
+        "Data quality matters more than data quantity at all scales",
+        "Scaling laws break down above 100B parameters"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is emergent behaviour in the context of scaling laws?",
+      "choices": [
+        "New training instabilities that appear in very large models",
+        "Capabilities that appear abruptly above a certain scale threshold and are not predictable by extrapolating from smaller models",
+        "The tendency of large models to memorise training data",
+        "Gradient explosion caused by very deep networks"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

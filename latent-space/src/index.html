@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latent Space — AI Knowledge Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Latent Space</h1>
+      <p class="subtitle">explore the hidden dimensions of AI</p>
+      <nav id="view-toggle">
+        <button class="active" data-view="tree">Tree</button>
+        <button data-view="timeline">Timeline</button>
+        <button data-view="quiz">Quiz</button>
+        <button data-view="explore">Explore</button>
+        <button data-view="challenge">Challenge</button>
+        <button id="export-btn" title="Download a markdown progress report">Export</button>
+      </nav>
+      <div id="search-bar">
+        <input type="text" id="search-input" placeholder="Search concepts..." autocomplete="off" aria-label="Search concepts">
+        <button id="search-clear" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="tree-view" class="view active">
+        <div id="graph-legend">
+          <span class="legend-item"><span class="legend-dot status-solid"></span>Solid</span>
+          <span class="legend-item"><span class="legend-dot status-learning"></span>Learning</span>
+          <span class="legend-item"><span class="legend-dot status-gap"></span>Gap</span>
+          <span class="legend-item"><span class="legend-dot status-timeline"></span>Timeline</span>
+        </div>
+        <svg id="graph"></svg>
+      </div>
+
+      <div id="timeline-view" class="view">
+        <div id="timeline-controls">
+          <label for="timeline-date-filter">Show since:</label>
+          <select id="timeline-date-filter">
+            <option value="all">All time</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last year</option>
+            <option value="custom">Custom date</option>
+          </select>
+          <input type="month" id="timeline-custom-date" class="hidden" />
+        </div>
+        <div id="timeline-recent"></div>
+        <div id="timeline-list"></div>
+      </div>
+
+      <div id="quiz-view" class="view">
+        <div id="quiz-container">
+          <div id="quiz-intro">
+            <h2>Test Your Knowledge</h2>
+            <p>Answer questions to unlock nodes on the tree. Your progress is saved locally.</p>
+            <div id="quiz-difficulty-filter">
+              <span>Difficulty:</span>
+              <button class="diff-btn active" data-diff="all">All</button>
+              <button class="diff-btn" data-diff="beginner">Beginner</button>
+              <button class="diff-btn" data-diff="intermediate">Intermediate</button>
+              <button class="diff-btn" data-diff="advanced">Advanced</button>
+              <button class="diff-btn diff-btn-review" data-diff="review" id="review-filter-btn">Review (0)</button>
+            </div>
+            <button id="start-quiz">Start</button>
+          </div>
+          <div id="quiz-active" class="hidden">
+            <div id="quiz-progress"></div>
+            <div id="quiz-difficulty-badge"></div>
+            <div id="quiz-question"></div>
+            <div id="quiz-choices"></div>
+            <div id="quiz-feedback" class="hidden"></div>
+            <button id="quiz-next" class="hidden">Next</button>
+          </div>
+          <div id="quiz-complete" class="hidden">
+            <h2>Session Complete</h2>
+            <p id="quiz-score"></p>
+            <button id="quiz-restart">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="explore-view" class="view">
+        <div id="explore-container">
+          <div id="explore-header">
+            <div id="explore-counter"></div>
+          </div>
+          <div id="explore-node-card">
+            <div id="explore-location"></div>
+            <div id="explore-node-status"></div>
+            <div id="explore-mastery"></div>
+            <div id="explore-summary"></div>
+            <div id="explore-connections-label">Connections:</div>
+            <div id="explore-connections"></div>
+          </div>
+          <div id="explore-quiz-gate" class="hidden">
+            <div id="explore-quiz-question"></div>
+            <div id="explore-quiz-choices"></div>
+            <div id="explore-quiz-feedback" class="hidden"></div>
+          </div>
+          <div id="explore-start-screen">
+            <h2>Explore the Graph</h2>
+            <p>Navigate the concept graph like a text adventure. Answer questions to unlock connections.</p>
+            <button id="explore-start-btn">Start at Neural Networks</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="challenge-view" class="view">
+        <div id="challenge-container">
+          <div id="challenge-start-screen">
+            <h2>Challenge Mode</h2>
+            <p>60 seconds. Answer as many as you can. How high can you streak?</p>
+            <button id="challenge-start-btn">Start Challenge</button>
+          </div>
+          <div id="challenge-active" class="hidden">
+            <div id="challenge-hud">
+              <div id="challenge-timer-wrap">
+                <span id="challenge-timer">60</span>
+                <span class="challenge-hud-label">sec</span>
+              </div>
+              <div id="challenge-score-wrap">
+                <span id="challenge-score">0</span>
+                <span class="challenge-hud-label">score</span>
+              </div>
+              <div id="challenge-streak-wrap">
+                <span id="challenge-streak">0</span>
+                <span class="challenge-hud-label">streak</span>
+              </div>
+            </div>
+            <div id="challenge-question"></div>
+            <div id="challenge-choices"></div>
+            <div id="challenge-flash" class="hidden"></div>
+          </div>
+          <div id="challenge-complete" class="hidden">
+            <h2>Time's Up!</h2>
+            <div id="challenge-final-stats">
+              <div class="challenge-stat-row">
+                <span class="challenge-stat-label">Score</span>
+                <span id="challenge-final-score">0</span>
+              </div>
+              <div class="challenge-stat-row">
+                <span class="challenge-stat-label">Best Streak</span>
+                <span id="challenge-final-streak">0</span>
+              </div>
+              <div id="challenge-highscore-row" class="challenge-stat-row hidden">
+                <span class="challenge-stat-label">High Score</span>
+                <span id="challenge-highscore-display"></span>
+              </div>
+              <div id="challenge-new-record" class="hidden">New record!</div>
+            </div>
+            <button id="challenge-restart-btn">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+      <aside id="detail-panel" class="hidden">
+        <button id="close-panel">&times;</button>
+        <h2 id="detail-title"></h2>
+        <span id="detail-status"></span>
+        <span id="detail-date"></span>
+        <div id="detail-mastery"></div>
+        <div id="detail-tags"></div>
+        <p id="detail-summary"></p>
+        <div id="detail-requires"></div>
+      </aside>
+    </main>
+    <div id="keyboard-hint">Press 1–5 to switch views &nbsp;·&nbsp; Esc = Tree</div>
+  </div>
+
+  <script>
+    let graph = null;
+    let progress = JSON.parse(localStorage.getItem('latent-space-progress') || '{}');
+    // progress shape: { [conceptId]: { correct, seen, lastCorrect, lastSeen, interval } }
+    // v1 format: { [conceptId]: number } — migrate on load
+    // v2 format: { [conceptId]: { correct, seen } } — migrate on load
+    for (const key of Object.keys(progress)) {
+      if (typeof progress[key] === 'number') {
+        progress[key] = { correct: progress[key], seen: progress[key], lastCorrect: null, lastSeen: null, interval: 1 };
+      } else {
+        if (progress[key].lastCorrect === undefined) progress[key].lastCorrect = null;
+        if (progress[key].lastSeen === undefined) progress[key].lastSeen = null;
+        if (progress[key].interval === undefined) progress[key].interval = 1;
+      }
+    }
+
+    const INTERVAL_STEPS = [1, 3, 7, 14, 30, 60];
+
+    function nextInterval(current) {
+      const idx = INTERVAL_STEPS.indexOf(current);
+      if (idx === -1 || idx === INTERVAL_STEPS.length - 1) return 60;
+      return INTERVAL_STEPS[idx + 1];
+    }
+
+    function isDueForReview(conceptId) {
+      const p = progress[conceptId];
+      if (!p || !p.lastCorrect) return false;
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const daysSince = (Date.now() - new Date(p.lastCorrect).getTime()) / msPerDay;
+      return daysSince > (p.interval || 1);
+    }
+
+    function dueForReviewCount() {
+      return Object.keys(progress).filter(id => isDueForReview(id)).length;
+    }
+
+    function saveProgress() {
+      localStorage.setItem('latent-space-progress', JSON.stringify(progress));
+    }
+
+    function conceptQuizStatus(conceptId) {
+      const p = progress[conceptId];
+      if (!p || p.correct === 0) return null;
+      // === CONCEPT MASTERY === threshold: 3 correct = solid, 1-2 = learning
+      if (p.correct >= 3) return 'solid';
+      if (p.correct >= 1) return 'learning';
+      return null;
+    }
+
+    // === CONCEPT MASTERY ===
+    function masteryCount(conceptId) {
+      const p = progress[conceptId];
+      return p ? Math.min(p.correct, 3) : 0;
+    }
+
+    function renderMasteryBar(conceptId) {
+      const p = progress[conceptId];
+      const correct = p ? p.correct : 0;
+      const level = Math.min(correct, 3);
+      const colorClass = correct >= 3 ? 'mastery-solid' : correct >= 1 ? 'mastery-learning' : 'mastery-gap';
+      const segments = [1, 2, 3].map(i =>
+        `<span class="mastery-segment ${i <= level ? 'mastery-filled ' + colorClass : 'mastery-empty'}"></span>`
+      ).join('');
+      return `<div class="mastery-bar-wrap">
+        <span class="mastery-label">Mastery: ${level}/3</span>
+        <div class="mastery-segments">${segments}</div>
+      </div>`;
+    }
+    // === END CONCEPT MASTERY ===
+
+    // View switching
+    document.querySelectorAll('#view-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!btn.dataset.view) return; // skip non-view buttons (e.g. export)
+        document.querySelectorAll('#view-toggle button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`${btn.dataset.view}-view`).classList.add('active');
+      });
+    });
+
+    // Load graph data and quiz questions in parallel
+    Promise.all([
+      fetch('graph.json').then(r => r.json()),
+      fetch('quiz.json').then(r => r.json())
+    ]).then(([data, questions]) => {
+      graph = data;
+      renderTree(data);
+      renderTimeline(data);
+      setupQuiz(questions);
+      initExplore(data, questions);
+      initChallenge(questions);
+    }).catch(err => {
+      console.error('Failed to load data:', err);
+    });
+
+    // Force-directed graph
+    function renderTree(data) {
+      const svg = d3.select('#graph');
+      const container = document.getElementById('tree-view');
+      const width = container.clientWidth;
+      const height = container.clientHeight || 600;
+
+      svg.attr('width', width).attr('height', height);
+
+      // Merge quiz-driven status into graph nodes
+      const nodesWithStatus = data.nodes.map(n => {
+        const quizStatus = conceptQuizStatus(n.id);
+        return { ...n, status: quizStatus || n.status || 'gap' };
+      });
+
+      const simulation = d3.forceSimulation(nodesWithStatus)
+        .force('link', d3.forceLink(data.edges).id(d => d.id).distance(100))
+        .force('charge', d3.forceManyBody().strength(-300))
+        .force('center', d3.forceCenter(width / 2, height / 2))
+        .force('collision', d3.forceCollide().radius(40));
+
+      const g = svg.append('g');
+
+      // Zoom
+      svg.call(d3.zoom().scaleExtent([0.3, 3]).on('zoom', (e) => {
+        g.attr('transform', e.transform);
+      }));
+
+      // Edges
+      const link = g.append('g').selectAll('line')
+        .data(data.edges)
+        .join('line')
+        .attr('class', d => `edge edge-${d.type}`);
+
+      // Nodes
+      const node = g.append('g').selectAll('g')
+        .data(nodesWithStatus)
+        .join('g')
+        .attr('class', d => `node node-${d.type} status-${d.status || 'unknown'}`)
+        .call(d3.drag()
+          .on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+          .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+          .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; })
+        )
+        .on('click', (e, d) => showDetail(d));
+
+      node.append('circle')
+        .attr('r', d => d.type === 'concept' ? 20 : 14);
+
+      node.append('text')
+        .text(d => d.title)
+        .attr('dy', d => d.type === 'concept' ? 35 : 25)
+        .attr('text-anchor', 'middle');
+
+      simulation.on('tick', () => {
+        link
+          .attr('x1', d => d.source.x)
+          .attr('y1', d => d.source.y)
+          .attr('x2', d => d.target.x)
+          .attr('y2', d => d.target.y);
+        node.attr('transform', d => `translate(${d.x},${d.y})`);
+      });
+    }
+
+    // Detail panel
+    function showDetail(d) {
+      const panel = document.getElementById('detail-panel');
+      panel.classList.remove('hidden');
+      document.getElementById('detail-title').textContent = d.title;
+      document.getElementById('detail-status').textContent = d.status || d.type;
+      document.getElementById('detail-status').className = `status-badge ${d.status || d.type}`;
+      document.getElementById('detail-date').textContent = d.date;
+      // === CONCEPT MASTERY ===
+      document.getElementById('detail-mastery').innerHTML = d.type === 'concept' ? renderMasteryBar(d.id) : '';
+      // === END CONCEPT MASTERY ===
+      document.getElementById('detail-summary').textContent = d.summary;
+      document.getElementById('detail-tags').innerHTML = (d.tags || [])
+        .map(t => `<span class="tag">${t}</span>`).join('');
+      const reqs = d.requires || d.relates || [];
+      document.getElementById('detail-requires').innerHTML = reqs.length
+        ? `<p class="requires">Connects to: ${reqs.join(', ')}</p>` : '';
+    }
+
+    document.getElementById('close-panel').addEventListener('click', () => {
+      document.getElementById('detail-panel').classList.add('hidden');
+    });
+
+    // Timeline
+    function renderTimeline(data) {
+      const events = [...data.nodes]
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const list = document.getElementById('timeline-list');
+      list.innerHTML = events.map(e => `
+        <div class="timeline-entry ${e.type}" data-id="${e.id}">
+          <span class="timeline-date">${e.date}</span>
+          <span class="timeline-badge ${e.status || e.type}">${e.status || e.type}</span>
+          <h3>${e.title}</h3>
+          <p>${e.summary}</p>
+        </div>
+      `).join('');
+
+      // === WHATS NEW ===
+      setupTimelineFilter(events);
+      renderRecentHighlights(events);
+      // === END WHATS NEW ===
+    }
+
+    // === WHATS NEW ===
+    function entryDateMonth(e) {
+      // date field format: "YYYY-MM" — treat as first of month for comparison
+      return e.date && e.date.match(/^\d{4}-\d{2}$/) ? e.date + '-01' : null;
+    }
+
+    function renderTimelineEntry(e) {
+      return `<div class="timeline-entry ${e.type}" data-id="${e.id}">
+        <span class="timeline-date">${e.date}</span>
+        <span class="timeline-badge ${e.status || e.type}">${e.status || e.type}</span>
+        <h3>${e.title}</h3>
+        <p>${e.summary}</p>
+      </div>`;
+    }
+
+    function applyTimelineFilter(events, filterValue, customDate) {
+      const list = document.getElementById('timeline-list');
+
+      let cutoff = null;
+      if (filterValue === '30' || filterValue === '90' || filterValue === '365') {
+        const daysAgo = parseInt(filterValue, 10);
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        cutoff = d.toISOString().slice(0, 7) + '-01'; // YYYY-MM-01
+      } else if (filterValue === 'custom' && customDate) {
+        cutoff = customDate + '-01';
+      }
+
+      const filtered = cutoff
+        ? events.filter(e => {
+            const dm = entryDateMonth(e);
+            return dm && dm >= cutoff;
+          })
+        : events;
+
+      list.innerHTML = filtered.map(renderTimelineEntry).join('');
+    }
+
+    function renderRecentHighlights(events) {
+      const recent = [...events]
+        .filter(e => entryDateMonth(e))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+
+      const container = document.getElementById('timeline-recent');
+      if (recent.length === 0) { container.innerHTML = ''; return; }
+
+      container.innerHTML = `
+        <div class="timeline-recent-section">
+          <h2 class="timeline-recent-heading">Recent</h2>
+          ${recent.map(e => `
+            <div class="timeline-entry ${e.type} timeline-recent-entry" data-id="${e.id}">
+              <span class="timeline-date">${e.date}</span>
+              <span class="timeline-badge ${e.status || e.type}">${e.status || e.type}</span>
+              <span class="timeline-new-badge">NEW</span>
+              <h3>${e.title}</h3>
+              <p>${e.summary}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="timeline-divider">All entries</div>
+      `;
+    }
+
+    function setupTimelineFilter(events) {
+      const select = document.getElementById('timeline-date-filter');
+      const customInput = document.getElementById('timeline-custom-date');
+
+      function refresh() {
+        const val = select.value;
+        customInput.classList.toggle('hidden', val !== 'custom');
+        applyTimelineFilter(events, val, customInput.value || null);
+      }
+
+      select.addEventListener('change', refresh);
+      customInput.addEventListener('change', refresh);
+    }
+    // === END WHATS NEW ===
+
+    // Quiz engine
+    let selectedDifficulty = 'all';
+    let allQuestions = [];
+    let quizState = { current: 0, score: 0, questions: [] };
+
+    function setupQuiz(questions) {
+      allQuestions = questions;
+
+      // Update review button count
+      function updateReviewCount() {
+        const count = dueForReviewCount();
+        document.getElementById('review-filter-btn').textContent = `Review (${count})`;
+      }
+      updateReviewCount();
+
+      // Difficulty filter buttons
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedDifficulty = btn.dataset.diff;
+          if (selectedDifficulty === 'review') updateReviewCount();
+        });
+      });
+
+      document.getElementById('start-quiz').addEventListener('click', startQuiz);
+      document.getElementById('quiz-next').addEventListener('click', nextQuestion);
+      document.getElementById('quiz-restart').addEventListener('click', startQuiz);
+    }
+
+    function getFilteredQuestions() {
+      if (selectedDifficulty === 'review') {
+        return allQuestions.filter(q => isDueForReview(q.concept));
+      }
+      if (selectedDifficulty === 'all') return [...allQuestions];
+      return allQuestions.filter(q => q.difficulty === selectedDifficulty);
+    }
+
+    function startQuiz() {
+      const pool = getFilteredQuestions();
+      if (pool.length === 0) {
+        alert('No questions match the selected difficulty. Try a different filter.');
+        return;
+      }
+      quizState = {
+        current: 0,
+        score: 0,
+        questions: pool.sort(() => Math.random() - 0.5)
+      };
+      document.getElementById('quiz-intro').classList.add('hidden');
+      document.getElementById('quiz-complete').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = quizState.questions[quizState.current];
+      document.getElementById('quiz-progress').textContent =
+        `Question ${quizState.current + 1} of ${quizState.questions.length}`;
+      document.getElementById('quiz-difficulty-badge').textContent = q.difficulty || '';
+      document.getElementById('quiz-difficulty-badge').className = `difficulty-badge ${q.difficulty || ''}`;
+      document.getElementById('quiz-question').textContent = q.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next').classList.add('hidden');
+
+      const choices = document.getElementById('quiz-choices');
+      choices.innerHTML = q.choices.map((c, i) => `
+        <button class="quiz-choice" data-idx="${i}">${c}</button>
+      `).join('');
+
+      choices.querySelectorAll('.quiz-choice').forEach(btn => {
+        btn.addEventListener('click', () => checkAnswer(parseInt(btn.dataset.idx)));
+      });
+    }
+
+    function checkAnswer(idx) {
+      const q = quizState.questions[quizState.current];
+      const correct = idx === q.answer;
+      const feedback = document.getElementById('quiz-feedback');
+      const now = new Date().toISOString();
+
+      // Update per-concept progress
+      if (!progress[q.concept]) {
+        progress[q.concept] = { correct: 0, seen: 0, lastCorrect: null, lastSeen: null, interval: 1 };
+      }
+      progress[q.concept].seen++;
+      progress[q.concept].lastSeen = now;
+
+      if (correct) {
+        quizState.score++;
+        progress[q.concept].correct++;
+        progress[q.concept].lastCorrect = now;
+        progress[q.concept].interval = nextInterval(progress[q.concept].interval);
+        feedback.textContent = 'Correct!';
+        feedback.className = 'correct';
+      } else {
+        progress[q.concept].interval = 1;
+        feedback.textContent = `Not quite — ${q.choices[q.answer]}`;
+        feedback.className = 'incorrect';
+      }
+
+      saveProgress();
+
+      feedback.classList.remove('hidden');
+      document.getElementById('quiz-next').classList.remove('hidden');
+      document.querySelectorAll('.quiz-choice').forEach(b => { b.disabled = true; });
+    }
+
+    function nextQuestion() {
+      quizState.current++;
+      if (quizState.current >= quizState.questions.length) {
+        document.getElementById('quiz-active').classList.add('hidden');
+        document.getElementById('quiz-complete').classList.remove('hidden');
+        document.getElementById('quiz-score').textContent =
+          `You got ${quizState.score} out of ${quizState.questions.length} correct.`;
+      } else {
+        showQuestion();
+      }
+    }
+    // Explore mode
+    let exploreGraph = null;
+    let exploreQuestions = [];
+    let exploreCurrentNode = null;
+    let explorePendingEdge = null; // { targetId, targetTitle } — waiting for quiz answer
+    let exploreVisited = new Set(JSON.parse(localStorage.getItem('latent-space-explored') || '[]'));
+
+    function saveExplored() {
+      localStorage.setItem('latent-space-explored', JSON.stringify([...exploreVisited]));
+    }
+
+    function isConnectionUnlocked(sourceId) {
+      const p = progress[sourceId];
+      return p && p.correct >= 1;
+    }
+
+    function getConnections(nodeId) {
+      if (!exploreGraph) return [];
+      const result = [];
+      const seen = new Set();
+      for (const edge of exploreGraph.edges) {
+        const srcId = typeof edge.source === 'object' ? edge.source.id : edge.source;
+        const tgtId = typeof edge.target === 'object' ? edge.target.id : edge.target;
+        let otherId = null;
+        if (srcId === nodeId) otherId = tgtId;
+        else if (tgtId === nodeId) otherId = srcId;
+        if (otherId && !seen.has(otherId)) {
+          seen.add(otherId);
+          const other = exploreGraph.nodes.find(n => n.id === otherId);
+          if (other) result.push(other);
+        }
+      }
+      return result;
+    }
+
+    function renderExploreNode(nodeId) {
+      const node = exploreGraph.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+
+      exploreCurrentNode = nodeId;
+      exploreVisited.add(nodeId);
+      saveExplored();
+
+      const totalConcepts = exploreGraph.nodes.filter(n => n.type === 'concept').length;
+      document.getElementById('explore-counter').textContent =
+        `Explored: ${exploreVisited.size} / ${totalConcepts} concepts`;
+
+      document.getElementById('explore-location').textContent = `📍 ${node.title}`;
+      const statusEl = document.getElementById('explore-node-status');
+      const quizStatus = conceptQuizStatus(nodeId) || node.status || 'gap';
+      statusEl.textContent = `status: ${quizStatus}`;
+      statusEl.className = `explore-status-badge ${quizStatus}`;
+      // === CONCEPT MASTERY ===
+      document.getElementById('explore-mastery').innerHTML = renderMasteryBar(nodeId);
+      // === END CONCEPT MASTERY ===
+      document.getElementById('explore-summary').textContent = node.summary || '';
+
+      const connections = getConnections(nodeId);
+      const connEl = document.getElementById('explore-connections');
+      if (connections.length === 0) {
+        connEl.innerHTML = '<div class="explore-no-connections">No connections found.</div>';
+      } else {
+        connEl.innerHTML = connections.map(c => {
+          const unlocked = isConnectionUnlocked(nodeId);
+          const visited = exploreVisited.has(c.id);
+          const due = isDueForReview(c.id);
+          const cls = unlocked ? 'explore-conn-unlocked' : 'explore-conn-locked';
+          const icon = unlocked ? (visited ? '✓' : '→') : '🔒';
+          const visitedCls = visited ? ' explore-conn-visited' : '';
+          const dueCls = due ? ' explore-conn-due' : '';
+          const dueIndicator = due ? ' <span class="due-indicator" title="Due for review">⏰</span>' : '';
+          return `<button class="explore-connection ${cls}${visitedCls}${dueCls}" data-target="${c.id}">
+            ${icon} ${c.title}${dueIndicator}
+          </button>`;
+        }).join('');
+        connEl.querySelectorAll('.explore-connection').forEach(btn => {
+          btn.addEventListener('click', () => handleConnectionClick(btn.dataset.target));
+        });
+      }
+
+      document.getElementById('explore-quiz-gate').classList.add('hidden');
+      document.getElementById('explore-quiz-feedback').classList.add('hidden');
+      explorePendingEdge = null;
+    }
+
+    function handleConnectionClick(targetId) {
+      const unlocked = isConnectionUnlocked(exploreCurrentNode);
+      if (unlocked) {
+        renderExploreNode(targetId);
+      } else {
+        // Show quiz gate for current node
+        const target = exploreGraph.nodes.find(n => n.id === targetId);
+        explorePendingEdge = { targetId, targetTitle: target ? target.title : targetId };
+        showExploreQuiz(exploreCurrentNode, targetId);
+      }
+    }
+
+    function showExploreQuiz(conceptId, targetId) {
+      const pool = exploreQuestions.filter(q => q.concept === conceptId);
+      const q = pool.length > 0
+        ? pool[Math.floor(Math.random() * pool.length)]
+        : exploreQuestions[Math.floor(Math.random() * exploreQuestions.length)];
+
+      if (!q) return;
+
+      const gate = document.getElementById('explore-quiz-gate');
+      gate.classList.remove('hidden');
+
+      const target = exploreGraph.nodes.find(n => n.id === targetId);
+      document.getElementById('explore-quiz-question').textContent =
+        `🔒 Unlock path to ${target ? target.title : targetId}: ${q.q}`;
+
+      const choicesEl = document.getElementById('explore-quiz-choices');
+      choicesEl.innerHTML = q.choices.map((c, i) =>
+        `<button class="explore-quiz-choice" data-idx="${i}" data-qconcept="${q.concept}" data-answer="${q.answer}">${c}</button>`
+      ).join('');
+
+      choicesEl.querySelectorAll('.explore-quiz-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.idx);
+          const answer = parseInt(btn.dataset.answer);
+          const qconcept = btn.dataset.qconcept;
+          handleExploreAnswer(idx === answer, qconcept);
+        });
+      });
+
+      document.getElementById('explore-quiz-feedback').classList.add('hidden');
+    }
+
+    function handleExploreAnswer(correct, conceptId) {
+      const now = new Date().toISOString();
+      if (!progress[conceptId]) progress[conceptId] = { correct: 0, seen: 0, lastCorrect: null, lastSeen: null, interval: 1 };
+      progress[conceptId].seen++;
+      progress[conceptId].lastSeen = now;
+      if (correct) {
+        progress[conceptId].correct++;
+        progress[conceptId].lastCorrect = now;
+        progress[conceptId].interval = nextInterval(progress[conceptId].interval);
+      } else {
+        progress[conceptId].interval = 1;
+      }
+      saveProgress();
+
+      const feedbackEl = document.getElementById('explore-quiz-feedback');
+      feedbackEl.classList.remove('hidden');
+      document.getElementById('explore-quiz-gate').querySelectorAll('.explore-quiz-choice')
+        .forEach(b => { b.disabled = true; });
+
+      if (correct) {
+        feedbackEl.textContent = 'Correct! Connection unlocked.';
+        feedbackEl.className = 'correct';
+        // Navigate after short delay
+        setTimeout(() => {
+          if (explorePendingEdge) {
+            renderExploreNode(explorePendingEdge.targetId);
+          }
+        }, 800);
+      } else {
+        feedbackEl.textContent = 'Not quite. Try a different path or answer again.';
+        feedbackEl.className = 'incorrect';
+        // Re-enable after delay
+        setTimeout(() => {
+          document.getElementById('explore-quiz-gate').querySelectorAll('.explore-quiz-choice')
+            .forEach(b => { b.disabled = false; });
+          feedbackEl.classList.add('hidden');
+        }, 1500);
+      }
+    }
+
+    function initExplore(data, questions) {
+      exploreGraph = data;
+      exploreQuestions = questions;
+
+      document.getElementById('explore-start-btn').addEventListener('click', () => {
+        document.getElementById('explore-start-screen').classList.add('hidden');
+        document.getElementById('explore-node-card').style.display = 'block';
+        renderExploreNode('neural-networks');
+      });
+
+      // Allow clicking graph nodes to start explore from that node
+      // (handled after renderTree sets up node clicks)
+    }
+
+    // === CHALLENGE MODE ===
+    let challengeQuestions = [];
+    let challengeState = {
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      timeLeft: 60,
+      timer: null,
+      running: false
+    };
+
+    function getChallengeHighScore() {
+      try {
+        return JSON.parse(localStorage.getItem('latent-space-challenge-hs') || 'null');
+      } catch { return null; }
+    }
+
+    function saveChallengeHighScore(score, streak) {
+      localStorage.setItem('latent-space-challenge-hs', JSON.stringify({
+        score,
+        streak,
+        date: new Date().toISOString()
+      }));
+    }
+
+    function initChallenge(questions) {
+      challengeQuestions = questions;
+      document.getElementById('challenge-start-btn').addEventListener('click', startChallenge);
+      document.getElementById('challenge-restart-btn').addEventListener('click', startChallenge);
+    }
+
+    function startChallenge() {
+      if (!challengeQuestions.length) return;
+
+      challengeState = {
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        timeLeft: 60,
+        timer: null,
+        running: true
+      };
+
+      document.getElementById('challenge-start-screen').classList.add('hidden');
+      document.getElementById('challenge-complete').classList.add('hidden');
+      document.getElementById('challenge-active').classList.remove('hidden');
+
+      updateChallengeHUD();
+      showChallengeQuestion();
+
+      challengeState.timer = setInterval(() => {
+        challengeState.timeLeft--;
+        document.getElementById('challenge-timer').textContent = challengeState.timeLeft;
+        if (challengeState.timeLeft <= 10) {
+          document.getElementById('challenge-timer').classList.add('challenge-timer-urgent');
+        }
+        if (challengeState.timeLeft <= 0) {
+          endChallenge();
+        }
+      }, 1000);
+    }
+
+    function updateChallengeHUD() {
+      document.getElementById('challenge-score').textContent = challengeState.score;
+      document.getElementById('challenge-streak').textContent = challengeState.streak;
+      document.getElementById('challenge-timer').textContent = challengeState.timeLeft;
+    }
+
+    function showChallengeQuestion() {
+      const pool = [...challengeQuestions];
+      const q = pool[Math.floor(Math.random() * pool.length)];
+
+      document.getElementById('challenge-question').textContent = q.q;
+      document.getElementById('challenge-flash').classList.add('hidden');
+
+      const choicesEl = document.getElementById('challenge-choices');
+      choicesEl.innerHTML = q.choices.map((c, i) =>
+        `<button class="challenge-choice" data-idx="${i}" data-answer="${q.answer}" data-concept="${q.concept}">${c}</button>`
+      ).join('');
+
+      choicesEl.querySelectorAll('.challenge-choice').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!challengeState.running) return;
+          const idx = parseInt(btn.dataset.idx);
+          const answer = parseInt(btn.dataset.answer);
+          const conceptId = btn.dataset.concept;
+          handleChallengeAnswer(idx === answer, conceptId);
+        });
+      });
+    }
+
+    function handleChallengeAnswer(correct, conceptId) {
+      // Disable choices immediately
+      document.querySelectorAll('.challenge-choice').forEach(b => { b.disabled = true; });
+
+      // Update progress
+      if (!progress[conceptId]) progress[conceptId] = { correct: 0, seen: 0, lastCorrect: null, lastSeen: null, interval: 1 };
+      progress[conceptId].seen++;
+
+      const flash = document.getElementById('challenge-flash');
+
+      if (correct) {
+        challengeState.score++;
+        challengeState.streak++;
+        if (challengeState.streak > challengeState.bestStreak) {
+          challengeState.bestStreak = challengeState.streak;
+        }
+        progress[conceptId].correct++;
+        progress[conceptId].lastCorrect = new Date().toISOString();
+        flash.textContent = 'Correct!';
+        flash.className = 'challenge-flash-correct';
+        flash.classList.remove('hidden');
+        updateChallengeHUD();
+        saveProgress();
+        // Auto-advance quickly
+        setTimeout(() => {
+          flash.classList.add('hidden');
+          if (challengeState.running) showChallengeQuestion();
+        }, 300);
+      } else {
+        challengeState.streak = 0;
+        flash.textContent = 'Wrong!';
+        flash.className = 'challenge-flash-incorrect';
+        flash.classList.remove('hidden');
+        updateChallengeHUD();
+        saveProgress();
+        // Auto-advance after short delay
+        setTimeout(() => {
+          flash.classList.add('hidden');
+          if (challengeState.running) showChallengeQuestion();
+        }, 500);
+      }
+    }
+
+    function endChallenge() {
+      clearInterval(challengeState.timer);
+      challengeState.running = false;
+
+      document.getElementById('challenge-active').classList.add('hidden');
+      document.getElementById('challenge-complete').classList.remove('hidden');
+      document.getElementById('challenge-timer').classList.remove('challenge-timer-urgent');
+
+      document.getElementById('challenge-final-score').textContent = challengeState.score;
+      document.getElementById('challenge-final-streak').textContent = challengeState.bestStreak;
+
+      const hs = getChallengeHighScore();
+      const isNewRecord = !hs || challengeState.score > hs.score;
+
+      if (isNewRecord) {
+        saveChallengeHighScore(challengeState.score, challengeState.bestStreak);
+        document.getElementById('challenge-new-record').classList.remove('hidden');
+        document.getElementById('challenge-highscore-row').classList.add('hidden');
+      } else {
+        document.getElementById('challenge-new-record').classList.add('hidden');
+        const hsRow = document.getElementById('challenge-highscore-row');
+        hsRow.classList.remove('hidden');
+        document.getElementById('challenge-highscore-display').textContent =
+          `${hs.score} pts (streak: ${hs.streak})`;
+      }
+    }
+
+    // Wire challenge into existing data load — initChallenge called in Promise.all above
+
+    // === PROGRESS EXPORT ===
+    function getTopoOrder(data) {
+      // Simple topological sort on concept nodes using 'requires' edges
+      const nodes = data.nodes.filter(n => n.type === 'concept');
+      const ids = new Set(nodes.map(n => n.id));
+      const inDeg = {};
+      const adj = {};
+      for (const n of nodes) { inDeg[n.id] = 0; adj[n.id] = []; }
+      for (const e of data.edges) {
+        const src = typeof e.source === 'object' ? e.source.id : e.source;
+        const tgt = typeof e.target === 'object' ? e.target.id : e.target;
+        if (e.type === 'requires' && ids.has(src) && ids.has(tgt)) {
+          adj[src].push(tgt);
+          inDeg[tgt] = (inDeg[tgt] || 0) + 1;
+        }
+      }
+      const queue = nodes.filter(n => inDeg[n.id] === 0).map(n => n.id);
+      const order = [];
+      while (queue.length) {
+        const id = queue.shift();
+        order.push(id);
+        for (const nxt of (adj[id] || [])) {
+          inDeg[nxt]--;
+          if (inDeg[nxt] === 0) queue.push(nxt);
+        }
+      }
+      // Append any that weren't reached (cycles)
+      for (const n of nodes) {
+        if (!order.includes(n.id)) order.push(n.id);
+      }
+      return order;
+    }
+
+    function generateProgressMarkdown() {
+      const today = new Date().toISOString().slice(0, 10);
+      const data = graph;
+      if (!data) return '# Latent Space — My Progress\n\nNo graph data loaded yet.';
+
+      const concepts = data.nodes.filter(n => n.type === 'concept');
+      const totalConcepts = concepts.length;
+
+      let totalCorrect = 0;
+      let totalSeen = 0;
+      const solid = [];
+      const learning = [];
+      const gaps = [];
+
+      for (const c of concepts) {
+        const p = progress[c.id];
+        if (p) {
+          totalCorrect += p.correct || 0;
+          totalSeen += p.seen || 0;
+        }
+        const status = conceptQuizStatus(c.id);
+        const masteryLevel = masteryCount(c.id);
+        if (status === 'solid') solid.push(c);
+        else if (status === 'learning') learning.push({ ...c, masteryLevel });
+        else gaps.push(c);
+      }
+
+      const explored = solid.length + learning.length;
+      const pct = totalSeen > 0 ? Math.round((totalCorrect / totalSeen) * 100) : 0;
+
+      const hs = getChallengeHighScore();
+      const hsLine = hs
+        ? `**Challenge high score:** ${hs.score} (streak: ${hs.streak})`
+        : '**Challenge high score:** no runs yet';
+
+      const topoOrder = getTopoOrder(data);
+      const topGaps = topoOrder
+        .filter(id => gaps.find(g => g.id === id))
+        .slice(0, 5)
+        .map(id => concepts.find(c => c.id === id))
+        .filter(Boolean);
+
+      const dueIds = Object.keys(progress).filter(id => isDueForReview(id));
+      const dueConcepts = dueIds
+        .map(id => concepts.find(c => c.id === id))
+        .filter(Boolean);
+
+      const lines = [
+        `# Latent Space — My Progress`,
+        ``,
+        `**Date:** ${today}`,
+        `**Concepts explored:** ${explored} / ${totalConcepts}`,
+        `**Solid:** ${solid.length} | **Learning:** ${learning.length} | **Gap:** ${gaps.length}`,
+        `**Quiz score:** ${totalCorrect} correct / ${totalSeen} seen (${pct}%)`,
+        hsLine,
+        ``,
+        `## Solid concepts`,
+        ...(solid.length ? solid.map(c => `- ${c.title}`) : ['- None yet']),
+        ``,
+        `## Learning concepts`,
+        ...(learning.length
+          ? learning.map(c => `- ${c.title} (${c.masteryLevel}/3 mastery)`)
+          : ['- None yet']),
+        ``,
+        `## Gaps — suggested next`,
+        ...(topGaps.length ? topGaps.map(c => `- ${c.title}`) : ['- All covered!']),
+        ``,
+        `## Due for review`,
+        ...(dueConcepts.length ? dueConcepts.map(c => `- ${c.title}`) : ['- Nothing due']),
+      ];
+
+      return lines.join('\n');
+    }
+
+    function downloadProgressReport() {
+      const md = generateProgressMarkdown();
+      const today = new Date().toISOString().slice(0, 10);
+      const filename = `latent-space-progress-${today}.md`;
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('export-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      downloadProgressReport();
+    });
+    // === END PROGRESS EXPORT ===
+
+    // Wire challenge into existing data load — initChallenge called in Promise.all above (end)
+
+    // === UI POLISH ===
+    (function () {
+      let uiSearchQuery = '';
+
+      // --- Keyboard navigation ---
+      const VIEW_KEYS = { '1': 'tree', '2': 'timeline', '3': 'quiz', '4': 'explore', '5': 'challenge' };
+
+      function switchToView(name) {
+        document.querySelectorAll('#view-toggle button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const btn = document.querySelector(`#view-toggle button[data-view="${name}"]`);
+        if (!btn) return;
+        btn.classList.add('active');
+        document.getElementById(`${name}-view`).classList.add('active');
+      }
+
+      document.addEventListener('keydown', (e) => {
+        // Skip if typing in an input
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+        if (VIEW_KEYS[e.key]) {
+          e.preventDefault();
+          switchToView(VIEW_KEYS[e.key]);
+          if (uiSearchQuery) setTimeout(reapplyFilter, 30);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          switchToView('tree');
+          document.getElementById('detail-panel').classList.add('hidden');
+          if (uiSearchQuery) setTimeout(reapplyFilter, 30);
+        }
+      });
+
+      // --- Search/filter ---
+      function reapplyFilter() {
+        const active = document.querySelector('.view.active');
+        if (!active) return;
+        switch (active.id) {
+          case 'tree-view':     filterTree(uiSearchQuery); break;
+          case 'timeline-view': filterTimeline(uiSearchQuery); break;
+          case 'quiz-view':     updateQuizFilterInfo(uiSearchQuery); break;
+          case 'explore-view':  filterExploreConns(uiSearchQuery); break;
+        }
+      }
+
+      function filterTree(q) {
+        if (typeof d3 === 'undefined') return;
+        d3.selectAll('.node').each(function (d) {
+          const hit = !q || (d.title && d.title.toLowerCase().includes(q));
+          d3.select(this).classed('node-search-dimmed', !hit);
+        });
+      }
+
+      function filterTimeline(q) {
+        document.querySelectorAll('.timeline-entry').forEach(el => {
+          if (!q) { el.style.display = ''; return; }
+          const title  = el.querySelector('h3')?.textContent?.toLowerCase() ?? '';
+          const body   = el.querySelector('p')?.textContent?.toLowerCase() ?? '';
+          el.style.display = (title.includes(q) || body.includes(q)) ? '' : 'none';
+        });
+      }
+
+      function filterExploreConns(q) {
+        document.querySelectorAll('.explore-connection').forEach(btn => {
+          if (!q) { btn.style.display = ''; return; }
+          btn.style.display = btn.textContent.trim().toLowerCase().includes(q) ? '' : 'none';
+        });
+      }
+
+      function updateQuizFilterInfo(q) {
+        let infoEl = document.getElementById('quiz-search-info');
+        if (!infoEl) {
+          infoEl = document.createElement('p');
+          infoEl.id = 'quiz-search-info';
+          infoEl.style.cssText = 'color:var(--accent);font-size:0.8rem;margin-top:0.5rem;';
+          const introEl = document.getElementById('quiz-intro');
+          if (introEl) introEl.appendChild(infoEl);
+        }
+        if (!q) { infoEl.textContent = ''; return; }
+        const count = allQuestions.filter(qs =>
+          (qs.q && qs.q.toLowerCase().includes(q)) ||
+          (qs.concept && qs.concept.toLowerCase().includes(q))
+        ).length;
+        infoEl.textContent = `Search active: ${count} question${count !== 1 ? 's' : ''} match "${q}"`;
+      }
+
+      // Patch getFilteredQuestions so quiz uses search filter when started
+      const _origGetFilteredQuestions = getFilteredQuestions;
+      window.getFilteredQuestions = function () {
+        let qs = _origGetFilteredQuestions();
+        if (uiSearchQuery) {
+          qs = qs.filter(q =>
+            (q.q && q.q.toLowerCase().includes(uiSearchQuery)) ||
+            (q.concept && q.concept.toLowerCase().includes(uiSearchQuery))
+          );
+        }
+        return qs;
+      };
+
+      // Re-apply filter when switching views via nav buttons
+      document.querySelectorAll('#view-toggle button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (uiSearchQuery && btn.dataset.view) setTimeout(reapplyFilter, 30);
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById('search-input');
+      const clearBtn    = document.getElementById('search-clear');
+
+      searchInput.addEventListener('input', (e) => {
+        uiSearchQuery = e.target.value.toLowerCase().trim();
+        clearBtn.classList.toggle('hidden', !uiSearchQuery);
+        reapplyFilter();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        uiSearchQuery = '';
+        clearBtn.classList.add('hidden');
+        reapplyFilter();
+      });
+    })();
+    // === END UI POLISH ===
+  </script>
+</body>
+</html>

@@ -44,7 +44,7 @@ to project code where relevant.
 
 | Concept | What it shows | Code |
 |---------|--------------|------|
-| [Reinforcement Learning](reinforcement-learning.md) | MDP, TD, DQN, curriculum, distillation, self-play | [src/utala/deep_learning/](../utala/kaos9/src/utala/deep_learning/) |
+| [Reinforcement Learning](reinforcement-learning.md) | MDP, TD, DQN, curriculum, distillation, self-play | [src/utala/deep_learning/](../lipu/src/utala/deep_learning/) |
 
 ### Agent strength ladder — all agents vs Heuristic (Variant A, corrected)
 
@@ -74,4 +74,6 @@ to project code where relevant.
 | Project | Key explainers used |
 |---------|----------------------|
 | [Signal Hunt](https://github.com/benwaar/music/tree/main/signal-hunt) | Audio-domain explainers in Music; shared model architecture, training, and evaluation concepts here |
-| [Utala: KAOS 9](../utala/kaos9/) | Reinforcement learning, model distillation |
+| [Lipu](../lipu/) | Reinforcement learning, model distillation |
+| [Akesi](../akesi/) | Decision trees, k-means, gradient boosting, regression |
+| [Latent Space](../latent-space/) | Consumes all explainers via its corpus — links here, not duplicates |

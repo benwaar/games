@@ -1,0 +1,38 @@
+{
+  "concept": "mel-spectrograms",
+  "questions": [
+    {
+      "q": "What does the mel scale represent in a mel-spectrogram?",
+      "choices": [
+        "A logarithmic time axis for compressing long recordings",
+        "A perceptual frequency scale where equal steps sound equally spaced to human ears",
+        "The model's layer depth mapped to frequency bins",
+        "A fixed 128-bin partition of the audio spectrum"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is log amplitude used instead of raw amplitude in mel-spectrograms?",
+      "choices": [
+        "Log compression reduces the file size on disk",
+        "It mirrors how loudness is perceived — equal steps in log energy feel equally loud to humans",
+        "It prevents the STFT from producing complex numbers",
+        "Raw amplitude values are not compatible with convolutional layers"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why are mel-spectrograms commonly used as input to CNNs for audio tasks?",
+      "choices": [
+        "CNNs require fixed-length 1D inputs, which mel-spectrograms provide",
+        "The 2D time-frequency representation lets image-based CNN architectures be reused directly for audio",
+        "Mel-spectrograms remove all noise from the audio before classification",
+        "CNNs cannot process raw waveforms at all"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    }
+  ]
+}

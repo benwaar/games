@@ -1,0 +1,27 @@
+{
+  "concept": "pix2pix",
+  "questions": [
+    {
+      "q": "What distinguishes pix2pix from an unconditional GAN?",
+      "choices": [
+        "It uses a recurrent network instead of a CNN",
+        "Both the generator and discriminator receive the input image as conditioning",
+        "It requires no training data",
+        "It generates images at higher resolution"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why does pix2pix use a PatchGAN discriminator instead of a full-image discriminator?",
+      "choices": [
+        "To reduce memory usage during training",
+        "To classify overlapping patches and enforce local high-frequency sharpness",
+        "To allow training without paired data",
+        "To speed up inference on mobile devices"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

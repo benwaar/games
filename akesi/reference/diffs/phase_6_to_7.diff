@@ -1,0 +1,80 @@
+diff -ruN src_6/ai_dragon.c src_7/ai_dragon.c
+--- src_6/ai_dragon.c	1970-01-01 01:00:00
++++ src_7/ai_dragon.c	2026-11-25 18:37:01
+@@ -0,0 +1,35 @@
++#include "game.h"
++
++/* Health thresholds — replaced by trained values after train/boost.py */
++#define DRAGON_AGGRESSIVE_HP 7
++#define DRAGON_DEFENSIVE_HP  4
++
++void ai_dragon_update(Enemy *e, Player *p)
++{
++    fixed_t dx = p->x - e->x;
++    fixed_t dy = p->y - e->y;
++
++    if (e->health > DRAGON_AGGRESSIVE_HP) {
++        /* AGGRESSIVE: chase player at full speed */
++        if (dx > 0)       e->x += FP_ONE;
++        else if (dx < 0)  e->x -= FP_ONE;
++        if (dy > 0)       e->y += FP_ONE;
++        else if (dy < 0)  e->y -= FP_ONE;
++
++    } else if (e->health >= DRAGON_DEFENSIVE_HP) {
++        /* DEFENSIVE: match player x, hold y = row 4 */
++        if (dx > FP_ONE)       e->x += FP_ONE / 2;
++        else if (dx < -FP_ONE) e->x -= FP_ONE / 2;
++
++        fixed_t dy_t = INT_TO_FP(4) - e->y;
++        if (dy_t > FP_ONE)       e->y += FP_ONE / 2;
++        else if (dy_t < -FP_ONE) e->y -= FP_ONE / 2;
++
++    } else {
++        /* RETREAT: flee from player at full speed */
++        if (dx > 0)       e->x -= FP_ONE;
++        else if (dx < 0)  e->x += FP_ONE;
++        if (dy > 0)       e->y -= FP_ONE;
++        else if (dy < 0)  e->y += FP_ONE;
++    }
++}
+diff -ruN src_6/enemy.c src_7/enemy.c
+--- src_6/enemy.c	2026-11-25 18:37:01
++++ src_7/enemy.c	2026-11-25 18:37:01
+@@ -85,14 +85,11 @@
+             enemy_spawn(g, ENEMY_SCOUT, rand_x(), INT_TO_FP(2));
+         }
+     } else {
+-        /* Wave 8: grunts + scouts (no dragon in phase 6) */
+-        count = (uint8_t)(4 + extra);
+-        for (i = 0; i < count; i++) {
+-            enemy_spawn(g, ENEMY_GRUNT, rand_x(), INT_TO_FP(1));
+-        }
++        /* Wave 8: dragon + a few grunts */
++        enemy_spawn(g, ENEMY_DRAGON, INT_TO_FP(16), INT_TO_FP(1));
+         count = (uint8_t)(2 + extra);
+         for (i = 0; i < count; i++) {
+-            enemy_spawn(g, ENEMY_SCOUT, rand_x(), INT_TO_FP(2));
++            enemy_spawn(g, ENEMY_GRUNT, rand_x(), INT_TO_FP(2));
+         }
+     }
+ 
+@@ -114,6 +111,9 @@
+             break;
+         case ENEMY_SCOUT:
+             ai_scout_update(&g->enemies[i], &g->player);
++            break;
++        case ENEMY_DRAGON:
++            ai_dragon_update(&g->enemies[i], &g->player);
+             break;
+         default:
+             break;
+diff -ruN src_6/game.h src_7/game.h
+--- src_6/game.h	2026-11-25 18:37:01
++++ src_7/game.h	2026-11-25 18:37:01
+@@ -89,5 +89,6 @@
+ void ai_grunt_update(Enemy *e, Player *p);
+ void ai_bomber_update(Enemy *e, Player *p);
+ void ai_scout_update(Enemy *e, Player *p);
++void ai_dragon_update(Enemy *e, Player *p);
+ 
+ #endif

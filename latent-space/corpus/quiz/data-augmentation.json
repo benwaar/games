@@ -1,0 +1,38 @@
+{
+  "concept": "data-augmentation",
+  "questions": [
+    {
+      "q": "What is the core requirement for a valid data augmentation transform?",
+      "choices": [
+        "It must increase the image resolution",
+        "It must change the input while preserving the correct label",
+        "It must be applied before the train/val split",
+        "It must reduce the size of the training set"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Which audio augmentation would be appropriate for a chord classifier but NOT for a speaker identification model?",
+      "choices": [
+        "Adding background noise",
+        "Random gain adjustment",
+        "Pitch shifting",
+        "Time stretching"
+      ],
+      "answer": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What does the Mixup augmentation technique do?",
+      "choices": [
+        "Randomly shuffles the training data each epoch",
+        "Blends two examples together and interpolates their labels proportionally",
+        "Mixes augmented and non-augmented data in each batch",
+        "Applies multiple transforms in a random sequence"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

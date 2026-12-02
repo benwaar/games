@@ -1,0 +1,17 @@
+**Fixed-point arithmetic** is a technique for representing fractional numbers using integers. Instead of floating-point, we shift the decimal point by a fixed number of bits.
+
+For example, in an 8.8 fixed-point scheme, the upper 8 bits are the integer part and the lower 8 bits are the fractional part. To convert an integer `n` to fixed-point, use `n << 8`. To add two fixed-point values, just use `+`. Multiplication requires a right-shift: `(a * b) >> 8`.
+
+```c
+typedef int fixed8;
+#define TO_FIXED(n)  ((n) << 8)
+#define FROM_FIXED(n) ((n) >> 8)
+fixed8 a = TO_FIXED(3);  /* 3.0 */
+fixed8 b = TO_FIXED(1) >> 1;  /* 0.5 */
+```
+
+The `typedef` and `#define` macros keep the intent clear. No `float` or `double` appears anywhere in the game code.
+
+Key terms to remember: `fixed8`, `TO_FIXED`, `FROM_FIXED`, **bit shift**, **integer overflow**.
+
+Next: try writing `fixed8_mul(fixed8 a, fixed8 b)` yourself before looking at the reference.

@@ -1,0 +1,21 @@
+Sure! Here's what I'll generate. The key idea is fixed-point arithmetic — we shift left by 8 bits to represent fractional values without floats.
+
+{invalid json here: "this is what a broken structured output looks like"
+missing closing brace and malformed
+
+```c:src/game.h
+#ifndef GAME_H
+#define GAME_H
+typedef int fixed8;
+void game_init(void);
+#endif
+```
+
+```c:src/game.c
+#include "game.h"
+void game_init(void) {}
+```
+
+The struct stores position as fixed8 values. No floats anywhere.
+
+Try: implement game_tick next to move the player.

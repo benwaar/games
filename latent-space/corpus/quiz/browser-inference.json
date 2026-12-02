@@ -1,0 +1,38 @@
+{
+  "concept": "browser-inference",
+  "questions": [
+    {
+      "q": "What is the main advantage of running a model directly in the browser rather than sending data to a server?",
+      "choices": [
+        "Browser models can be larger because the server has more memory",
+        "No data leaves the client — lower latency, works offline, and preserves user privacy",
+        "Browser inference uses the cloud GPU automatically",
+        "Server round-trips are faster than local computation"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is quantisation especially important for browser inference?",
+      "choices": [
+        "Browsers require integer-only arithmetic",
+        "Browser models have a tight size budget (1–50 MB); quantisation shrinks model weights without destroying accuracy",
+        "Quantisation removes the need for WASM",
+        "It converts the model to JavaScript automatically"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the ONNX format used for in browser inference?",
+      "choices": [
+        "Encrypting model weights before shipping to the browser",
+        "A portable interchange format that lets models trained in PyTorch or TensorFlow run in browser runtimes",
+        "A browser-native neural network layer format",
+        "A compression format specific to WebGPU"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

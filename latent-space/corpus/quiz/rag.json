@@ -1,0 +1,49 @@
+{
+  "concept": "rag",
+  "questions": [
+    {
+      "q": "Why use RAG instead of just a larger context window?",
+      "choices": [
+        "RAG is always faster",
+        "RAG grounds responses in specific retrieved documents, reducing hallucination",
+        "Large context windows are impossible",
+        "RAG does not require an LLM"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a vector store used for in RAG?",
+      "choices": [
+        "Storing model weights for fast inference",
+        "Storing embeddings of documents so relevant passages can be retrieved via similarity search",
+        "Caching tokenised prompts",
+        "Hosting the LLM API"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is chunk size in RAG, and why does it matter?",
+      "choices": [
+        "The batch size used during LLM generation",
+        "How large each passage is when documents are split — too large wastes context, too small loses coherence",
+        "The number of documents retrieved per query",
+        "The dimension of the embedding vectors"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is re-ranking in a RAG pipeline?",
+      "choices": [
+        "Re-ordering the tokens in the generated output",
+        "A second-stage scoring step that re-orders initially retrieved chunks by relevance before passing to the LLM",
+        "Fine-tuning the retriever on labelled data",
+        "Repeating the retrieval step with a different query"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

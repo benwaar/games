@@ -144,6 +144,6 @@ RL maps to a wide class of business problems:
 - **Recommendation systems:** the agent is the recommender, the action is what to show next, reward is engagement/conversion. Q-learning and policy gradient methods underpin much of Netflix and Spotify.
 - **Dynamic pricing:** the agent sets a price, observes demand, receives revenue as reward. Learns the demand curve without being given it.
 - **Process automation:** an agent navigates a UI or workflow, receives reward for task completion. Q-learning trained on simulation before deploying on the real system.
-- **Game AI:** an agent learns action values by playing against opponents and receiving rewards — the core setup in [Utala: KAOS 9](../utala/kaos9/).
+- **Game AI:** an agent learns action values by playing against opponents and receiving rewards — the core setup in [Lipu](../lipu/).
 
 The core skill transfer: RL produces systems that learn from interaction rather than supervision. Wherever you can define a reward signal and simulate the environment, RL is the tool.

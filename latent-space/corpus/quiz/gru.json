@@ -1,0 +1,27 @@
+{
+  "concept": "gru",
+  "questions": [
+    {
+      "q": "How many gates does a GRU have, and what are they called?",
+      "choices": [
+        "Three: input, forget, and output gates",
+        "Two: reset and update gates",
+        "One: a combined forget-update gate",
+        "Four: reset, update, input, and cell gates"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What structural difference between a GRU and an LSTM explains GRU's lower parameter count?",
+      "choices": [
+        "GRU uses smaller hidden state vectors",
+        "GRU applies weight sharing across time steps",
+        "GRU has no separate cell state — it merges cell state and hidden state into one, and uses two gates instead of three",
+        "GRU skips connections between alternate time steps"
+      ],
+      "answer": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

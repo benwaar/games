@@ -1,0 +1,49 @@
+{
+  "concept": "reinforcement-learning",
+  "questions": [
+    {
+      "q": "In reinforcement learning, what is the agent's goal?",
+      "choices": [
+        "To minimise the cross-entropy loss on labelled data",
+        "To learn a policy that maximises cumulative reward over time",
+        "To memorise the environment's transition function",
+        "To classify states into discrete categories"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the exploration-exploitation trade-off?",
+      "choices": [
+        "Choosing between gradient descent and Newton's method",
+        "Deciding whether to try new actions (explore) or use the best known action (exploit)",
+        "Balancing model size against training time",
+        "Switching between on-policy and off-policy algorithms"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a Q-value?",
+      "choices": [
+        "The query vector in an attention head",
+        "The expected cumulative reward of taking an action in a given state and following the policy thereafter",
+        "A measure of model quality on the validation set",
+        "The quantisation error of a compressed weight"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the difference between model-based and model-free RL?",
+      "choices": [
+        "Model-based RL uses neural networks; model-free does not",
+        "Model-based RL learns or uses a model of the environment to plan; model-free learns directly from experience",
+        "Model-free RL requires a reward function; model-based does not",
+        "Model-based RL is always faster to train"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "concept": "transformers",
+  "questions": [
+    {
+      "q": "What did transformers replace in sequence modelling?",
+      "choices": [
+        "Convolutional networks for images",
+        "Recurrent networks that processed sequences step-by-step",
+        "Decision trees for classification",
+        "Support vector machines"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does positional encoding add to a transformer?",
+      "choices": [
+        "Information about the token's frequency in the training data",
+        "A signal encoding each token's position in the sequence, since attention is order-agnostic",
+        "The token's part of speech",
+        "A learned mask over padding tokens"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the purpose of the feed-forward layer in a transformer block?",
+      "choices": [
+        "To apply attention across the full sequence",
+        "To perform position-wise non-linear transformation on each token independently",
+        "To reduce sequence length",
+        "To embed the input tokens"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the main computational bottleneck of standard attention?",
+      "choices": [
+        "The feed-forward sublayer is O(n³)",
+        "Attention scales quadratically with sequence length — O(n²) in memory and compute",
+        "Positional encodings require O(n log n) time",
+        "Layer norm is applied n times"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

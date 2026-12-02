@@ -1,0 +1,38 @@
+{
+  "concept": "link-prediction",
+  "questions": [
+    {
+      "q": "What does link prediction try to do in a graph?",
+      "choices": [
+        "Remove noisy edges from a graph",
+        "Find edges that are missing but should probably exist",
+        "Predict the weight of existing edges",
+        "Cluster nodes into communities"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is negative sampling needed when training a link prediction model?",
+      "choices": [
+        "To reduce memory usage during graph traversal",
+        "Because the model only sees positive examples (real edges) and needs non-edges as a contrast signal",
+        "To prevent the adjacency matrix from becoming symmetric",
+        "To speed up the inner product decoder"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the standard evaluation setup for link prediction, and why does it matter?",
+      "choices": [
+        "Remove all edges and ask the model to reconstruct the graph from scratch",
+        "Hold out 10–20% of edges as a test set so the model must rank them above random node pairs it has never seen",
+        "Split nodes into train and test sets and evaluate cross-node generalisation",
+        "Evaluate purely on structural metrics such as average path length"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

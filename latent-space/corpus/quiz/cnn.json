@@ -1,0 +1,49 @@
+{
+  "concept": "cnn",
+  "questions": [
+    {
+      "q": "What does a convolutional layer detect?",
+      "choices": [
+        "Long-range dependencies across the whole input",
+        "Local patterns such as edges or textures by sliding learned filters across the input",
+        "Global statistics of the dataset",
+        "The exact position of every pixel"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the purpose of max pooling in a CNN?",
+      "choices": [
+        "To add more parameters to the model",
+        "To downsample feature maps while retaining the strongest activations, adding spatial invariance",
+        "To apply batch normalisation",
+        "To increase the resolution of the output"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why do CNNs use weight sharing across positions?",
+      "choices": [
+        "It makes the network faster to compile",
+        "The same filter detects the same feature regardless of where it appears — dramatically fewer parameters",
+        "It prevents over-fitting on small datasets only",
+        "Weight sharing enables multi-head attention"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is a residual (skip) connection and why does it help?",
+      "choices": [
+        "A connection that skips every other layer to reduce training time",
+        "An additive shortcut that lets gradients flow directly, enabling training of very deep networks",
+        "A connection between encoder and decoder in a U-Net",
+        "A dropout mask applied to the residual stream"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

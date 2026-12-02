@@ -1,0 +1,38 @@
+{
+  "concept": "decision-trees",
+  "questions": [
+    {
+      "q": "How does a decision tree make a prediction?",
+      "choices": [
+        "It computes a weighted average of all training examples",
+        "It routes the input down a series of if-else splits until reaching a leaf node",
+        "It trains a separate linear model for each class",
+        "It applies attention over the feature space"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is information gain used for in tree learning?",
+      "choices": [
+        "To measure the depth of the tree",
+        "To choose which feature to split on — picking the split that reduces entropy the most",
+        "To prune leaves that do not improve validation accuracy",
+        "To set the learning rate"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the key advantage of gradient boosted trees (e.g. XGBoost) over a single decision tree?",
+      "choices": [
+        "Boosted trees are always faster to train",
+        "Each tree corrects residual errors of the ensemble so far, achieving much higher accuracy",
+        "Boosted trees require less data",
+        "A single boosted tree can learn any function"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

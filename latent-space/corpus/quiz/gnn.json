@@ -1,0 +1,49 @@
+{
+  "concept": "gnn",
+  "questions": [
+    {
+      "q": "What is message passing in a GNN?",
+      "choices": [
+        "Sending training data to the GPU",
+        "Nodes send information to neighbours, then aggregate to update state",
+        "Broadcasting gradients to all layers",
+        "Encrypting node features for privacy"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is a GNN more appropriate than an MLP for molecular property prediction?",
+      "choices": [
+        "MLPs are slower on chemistry data",
+        "Molecules have natural graph structure — atoms as nodes, bonds as edges — that GNNs can exploit",
+        "GNNs require no training data",
+        "GNNs work only on small datasets"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What does pooling do in a graph classification GNN?",
+      "choices": [
+        "It samples a subset of edges for efficiency",
+        "It aggregates node embeddings into a single graph-level representation for classification",
+        "It normalises the adjacency matrix",
+        "It downsamples the input graph by removing nodes"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the over-smoothing problem in deep GNNs?",
+      "choices": [
+        "Gradients vanish as message passing depth increases",
+        "With many layers, all node embeddings converge to similar vectors, losing local structure",
+        "The adjacency matrix becomes too large to fit in memory",
+        "Deep GNNs require exponentially more data"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Learner Makefile — build from src/ (not reference/)
+#
+# make -f Makefile.learner native
+
+CC     = gcc
+CFLAGS = -Wall -std=c99 -O2
+SRC    = src
+BUILD  = build/learner
+
+SRCS = $(wildcard $(SRC)/*.c)
+NATIVE_SRCS = $(filter-out $(SRC)/platform_wasm.c $(SRC)/platform_zx.c, $(SRCS))
+
+.PHONY: native
+native: $(BUILD)/akesi
+$(BUILD)/akesi: $(NATIVE_SRCS)
+	@mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) -o $@ $^
+
+.PHONY: clean
+clean:
+	rm -rf $(BUILD)

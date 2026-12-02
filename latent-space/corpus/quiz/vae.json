@@ -1,0 +1,27 @@
+{
+  "concept": "vae",
+  "questions": [
+    {
+      "q": "How does a VAE's encoder differ from a standard autoencoder's encoder?",
+      "choices": [
+        "It uses a recurrent network instead of a CNN",
+        "It outputs a mean and standard deviation for each latent dimension rather than a single point",
+        "It compresses the input further using PCA before encoding",
+        "It shares weights with the decoder"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the reparameterisation trick and why is it needed?",
+      "choices": [
+        "A way to share parameters between encoder and decoder to reduce model size",
+        "Writing z = μ + σ·ε (ε ~ N(0,1)) to make sampling differentiable, so gradients can flow back through μ and σ during training",
+        "Re-using weights from a pre-trained network to initialise training",
+        "Applying dropout during the forward pass to regularise the latent code"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "concept": "transfer-learning",
+  "questions": [
+    {
+      "q": "What is transfer learning?",
+      "choices": [
+        "Moving a model from one GPU to another",
+        "Reusing a model trained on one task as the starting point for a different but related task",
+        "Converting a model from one framework to another",
+        "Training multiple models simultaneously on different datasets"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is fine-tuning in the context of transfer learning?",
+      "choices": [
+        "Adjusting hyperparameters on the validation set",
+        "Continuing to train a pre-trained model on a downstream task, often with a smaller learning rate",
+        "Pruning unused neurons from a pre-trained model",
+        "Replacing the pre-trained model's architecture for the new task"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why do earlier layers in a CNN generalise across tasks while later layers are task-specific?",
+      "choices": [
+        "Earlier layers have fewer parameters so they overfit less",
+        "Early layers learn low-level features (edges, textures) reusable across domains; later layers learn task-specific semantics",
+        "Later layers use different activation functions",
+        "Earlier layers receive stronger gradient signals"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

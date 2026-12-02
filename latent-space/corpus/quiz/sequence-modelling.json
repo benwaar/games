@@ -1,0 +1,38 @@
+{
+  "concept": "sequence-modelling",
+  "questions": [
+    {
+      "q": "What is an autoregressive model?",
+      "choices": [
+        "A model that automatically adjusts its learning rate",
+        "A model that predicts the next element in a sequence given all previous elements",
+        "A model trained without labels using contrastive loss",
+        "A recurrent network that processes sequences backwards"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why do transformers handle long-range dependencies in sequences better than RNNs?",
+      "choices": [
+        "Transformers use more layers than RNNs",
+        "Every position in a transformer can attend directly to every other position, while RNNs must pass information through many sequential steps",
+        "Transformers use larger hidden states than LSTMs",
+        "RNNs do not support variable-length sequences"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is tokenisation in the context of sequence modelling?",
+      "choices": [
+        "Splitting the model weights into smaller chunks for efficient loading",
+        "Converting raw data (text, audio) into discrete tokens that sequence models can process",
+        "Adding positional encodings to the input embeddings",
+        "Generating a unique ID for each training example"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "concept": "rlhf",
+  "questions": [
+    {
+      "q": "What does RLHF stand for?",
+      "choices": [
+        "Regularised Loss with Hierarchical Features",
+        "Reinforcement Learning from Human Feedback",
+        "Recurrent Layer with Hidden Features",
+        "Reward-based Language-model Human Fine-tuning"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What role does the reward model play in RLHF?",
+      "choices": [
+        "It generates training data for the base model",
+        "It is trained on human preference comparisons and predicts how much a human would prefer a given output",
+        "It is a copy of the LLM used as a reference policy",
+        "It applies a fixed rule-based scoring function"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the KL penalty in RLHF fine-tuning?",
+      "choices": [
+        "A penalty that stops the model from generating very long outputs",
+        "A divergence term that keeps the fine-tuned policy close to the original supervised fine-tuned policy, preventing reward hacking",
+        "A regulariser that reduces the reward model's confidence",
+        "A temperature applied to the reward signal"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

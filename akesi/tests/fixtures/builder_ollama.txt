@@ -1,0 +1,118 @@
+```c:src/game.h
+#ifndef GAME_H
+#define GAME_H
+
+#include "platform.h"
+
+typedef struct {
+    int16_t x, y;       // 8.8 fixed-point position
+    int16_t vx, vy;     // 8.8 fixed-point velocity
+    int16_t thrust;     // 8.8 upward force
+    int16_t gravity;    // 8.8 downward pull
+    uint8_t lives;
+    uint16_t score;
+} Player;
+
+typedef struct {
+    Player player;
+} GameState;
+
+void game_init(GameState *state);
+void game_update(GameState *state, int input);
+void game_render(const GameState *state);
+
+#endif
+```
+
+```c:src/game.c
+#include "game.h"
+#include "platform.h"
+
+void game_init(GameState *state) {
+    state->player.x = 16 * 256;    // Center horizontally (8.8 format)
+    state->player.y = 12 * 256;    // Center vertically (8.8 format)
+    state->player.vx = 0;
+    state->player.vy = 0;
+    state->player.thrust = 16 * 256;  // 16 units upward
+    state->player.gravity = 8 * 256;  // 8 units downward
+    state->player.lives = 3;
+    state->player.score = 0;
+}
+
+void game_update(GameState *state, int input) {
+    // Apply gravity
+    state->player.vy += state->player.gravity;
+    
+    // Apply thrust if UP is pressed
+    if (input & 1) {
+        state->player.vy -= state->player.thrust;
+    }
+    
+    // Apply velocity to position
+    state->player.x += state->player.vx;
+    state->player.y += state->player.vy;
+    
+    // Clamp to screen bounds (0..31 x, 0..23 y)
+    state->player.x = (state->player.x < 0) ? 0 : (state->player.x > 31 * 256 ? 31 * 256 : state->player.x);
+    state->player.y = (state->player.y < 0) ? 0 : (state->player.y > 23 * 256 ? 23 * 256 : state->player.y);
+    
+    // Simple scoring for moving right
+    if (state->player.x > 16 * 256 && state->player.x < 24 * 256) {
+        state->player.score += 1;
+    }
+}
+
+void game_render(const GameState *state) {
+    platform_clear();
+    platform_putc(state->player.x >> 8, state->player.y >> 8, '@');
+}
+```
+
+```c:src/player.c
+#include "game.h"
+#include "platform.h"
+
+void player_update(Player *p, int input) {
+    // Apply gravity
+    p->vy += p->gravity;
+    
+    // Apply thrust if UP is pressed
+    if (input & 1) {
+        p->vy -= p->thrust;
+    }
+    
+    // Apply velocity to position
+    p->x += p->vx;
+    p->y += p->vy;
+    
+    // Clamp to screen bounds (0..31 x, 0..23 y)
+    p->x = (p->x < 0) ? 0 : (p->x > 31 * 256 ? 31 * 256 : p->x);
+    p->y = (p->y < 0) ? 0 : (p->y > 23 * 256 ? 23 * 256 : p->y);
+    
+    // Simple scoring for moving right
+    if (p->x > 16 * 256 && p->x < 24 * 256) {
+        p->score += 1;
+    }
+}
+```
+
+```c:src/main.c
+#include "game.h"
+#include "platform.h"
+
+int main(void) {
+    platform_init();
+    GameState state;
+    game_init(&state);
+    
+    while (1) {
+        int input = platform_input();
+        game_update(&state, input);
+        game_render(&state);
+        platform_wait();
+    }
+    
+    platform_shutdown();
+    return 0;
+}
+```

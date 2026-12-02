@@ -1,0 +1,84 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'jupyterlite/**'
+      - 'lipu/src/**'
+      - 'lipu/pyproject.toml'
+      - 'latent-space/src/**'
+      - 'latent-space/corpus/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python build tools
+        run: |
+          pip install --upgrade pip
+          pip install build jupyterlite-core jupyterlite-pyodide-kernel jupyter-server
+
+      # --- JupyterLite ---
+      - name: Build Python wheel
+        run: |
+          cd lipu
+          python -m build --wheel
+
+      - name: Build JupyterLite site
+        run: |
+          cp lipu/dist/*.whl jupyterlite/pyodide/
+          cd jupyterlite
+          jupyter lite build --contents content --output-dir dist
+          mkdir -p dist/pyodide
+          cp pyodide/*.whl dist/pyodide/
+
+      # --- Latent Space ---
+      - name: Build Latent Space
+        run: |
+          cd latent-space
+          npm ci
+          npx tsx src/build.ts
+          cp src/index.html src/styles.css dist/
+
+      # --- Merge into single site ---
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r jupyterlite/dist/* _site/
+          mkdir -p _site/latent-space
+          cp -r latent-space/dist/* _site/latent-space/
+          echo "Site contents:" && ls -la _site/ && ls -la _site/latent-space/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

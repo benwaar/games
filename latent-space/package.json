@@ -1,0 +1,20 @@
+{
+  "name": "latent-space",
+  "version": "0.1.0",
+  "description": "AI knowledge tree — explore, learn, play",
+  "type": "module",
+  "scripts": {
+    "build": "npx tsx src/build.ts && cp src/index.html src/styles.css dist/",
+    "deploy": "npm run build && ./deploy.sh",
+    "search": "npx tsx scripts/search.ts",
+    "condense": "npx tsx scripts/fetch-and-condense.ts",
+    "gaps": "npx tsx scripts/gap-analysis.ts",
+    "update": "npx tsx scripts/update.ts",
+    "metrics": "npx tsx scripts/graph-metrics.ts",
+    "export": "npx tsx scripts/export-graph.ts",
+    "recommend": "source gnn/.venv/bin/activate && python3 -I gnn/recommend.py"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0"
+  }
+}

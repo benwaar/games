@@ -1,0 +1,38 @@
+{
+  "concept": "quantisation",
+  "questions": [
+    {
+      "q": "What does model quantisation do?",
+      "choices": [
+        "It compresses the training dataset",
+        "It reduces the precision of model weights (e.g. from float32 to int8), shrinking memory footprint",
+        "It prunes layers from the network",
+        "It removes the softmax layer"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the main trade-off when quantising a model?",
+      "choices": [
+        "Faster training vs slower inference",
+        "Lower memory and faster inference vs a small accuracy drop from reduced precision",
+        "Larger file size vs better latency",
+        "More parameters vs fewer training epochs"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is quantisation-aware training (QAT)?",
+      "choices": [
+        "Training a model at half precision throughout",
+        "Simulating quantisation during training so the model adapts to low-precision rounding",
+        "Applying post-hoc pruning after training is complete",
+        "Distilling a full-precision model into a quantised student"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

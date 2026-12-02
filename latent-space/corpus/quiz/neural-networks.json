@@ -1,0 +1,60 @@
+{
+  "concept": "neural-networks",
+  "questions": [
+    {
+      "q": "What does backpropagation do?",
+      "choices": [
+        "Sends data forward through the network",
+        "Propagates errors backward to update weights",
+        "Removes unused neurons",
+        "Compresses the model"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a perceptron?",
+      "choices": [
+        "A type of recurrent cell",
+        "A single-layer model that computes a weighted sum followed by an activation",
+        "A regularisation technique",
+        "A convolution filter"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does the activation function do in a neuron?",
+      "choices": [
+        "Sets all weights to zero",
+        "Introduces non-linearity so the network can learn complex patterns",
+        "Increases the learning rate",
+        "Removes layers from the graph"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is weight initialisation important?",
+      "choices": [
+        "It is not important — weights are always random",
+        "Bad initialisation can cause vanishing or exploding gradients, stalling training",
+        "It determines the number of layers",
+        "It sets the learning rate automatically"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What does the universal approximation theorem say?",
+      "choices": [
+        "Any function can be approximated by a linear model",
+        "A network with one hidden layer and enough neurons can approximate any continuous function",
+        "Deeper networks always generalise better than shallow ones",
+        "Dropout prevents all overfitting"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

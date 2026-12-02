@@ -1,0 +1,38 @@
+{
+  "concept": "loss-functions",
+  "questions": [
+    {
+      "q": "What does a loss function measure?",
+      "choices": [
+        "How fast the model trains",
+        "How far the model's predictions are from the true targets — the signal used to update weights",
+        "The number of parameters in the model",
+        "The model's performance on the test set"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "When would you use mean squared error (MSE) vs cross-entropy loss?",
+      "choices": [
+        "MSE is better for all tasks",
+        "MSE suits regression (continuous outputs); cross-entropy suits classification (probability distributions)",
+        "Cross-entropy is only for binary problems",
+        "MSE requires normalised inputs; cross-entropy does not"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the vanishing gradient problem in relation to loss surfaces?",
+      "choices": [
+        "The loss function becomes negative during training",
+        "Gradients become extremely small in early layers, stalling learning — common with sigmoid activations in deep networks",
+        "The loss decreases too quickly before validation improves",
+        "The gradient step overshoots the minimum repeatedly"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

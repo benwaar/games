@@ -1,0 +1,49 @@
+[
+  {
+    "provider": "ollama",
+    "success": true,
+    "raw_length": 2874,
+    "code_blocks": 4,
+    "code_block_paths": [
+      "src/game.h",
+      "src/game.c",
+      "src/player.c",
+      "src/main.c"
+    ],
+    "has_explanation": true,
+    "structured_ok": true,
+    "structured_error": null,
+    "fallback_ok": true,
+    "fallback_error": null,
+    "duration_s": 64.3,
+    "error": null
+  },
+  {
+    "provider": "claude-gw",
+    "success": true,
+    "raw_length": 16,
+    "code_blocks": 0,
+    "code_block_paths": [],
+    "has_explanation": true,
+    "structured_ok": true,
+    "structured_error": null,
+    "fallback_ok": true,
+    "fallback_error": null,
+    "duration_s": 43.2,
+    "error": null
+  },
+  {
+    "provider": "glm-gw",
+    "success": true,
+    "raw_length": 16,
+    "code_blocks": 0,
+    "code_block_paths": [],
+    "has_explanation": true,
+    "structured_ok": true,
+    "structured_error": null,
+    "fallback_ok": true,
+    "fallback_error": null,
+    "duration_s": 39.6,
+    "error": null
+  }
+]

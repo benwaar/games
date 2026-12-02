@@ -1,0 +1,38 @@
+{
+  "concept": "self-supervised-learning",
+  "questions": [
+    {
+      "q": "What is self-supervised learning?",
+      "choices": [
+        "Training a model that supervises its own hyperparameter search",
+        "Generating supervision signal from the data itself — no human labels required",
+        "Using a teacher model to label data for a student",
+        "Training on augmented copies of a small labelled dataset"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a pretext task in self-supervised learning?",
+      "choices": [
+        "The final downstream task the model will be evaluated on",
+        "An auxiliary task designed to produce a useful representation — e.g. predicting the next token or a masked patch",
+        "A task used to test whether the model has memorised training data",
+        "A lightweight task run before main training to warm up the network"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is contrastive learning?",
+      "choices": [
+        "Training with both positive and negative reward signals",
+        "Pulling representations of similar examples closer together while pushing dissimilar ones apart",
+        "Comparing model outputs across different training runs",
+        "A loss function that contrasts cross-entropy with MSE"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

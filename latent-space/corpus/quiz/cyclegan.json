@@ -1,0 +1,27 @@
+{
+  "concept": "cyclegan",
+  "questions": [
+    {
+      "q": "What is the main advantage of CycleGAN over pix2pix?",
+      "choices": [
+        "It produces higher-resolution images",
+        "It can learn to translate between two domains without paired training data",
+        "It trains faster because it only uses one generator",
+        "It requires no discriminator"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does cycle consistency loss enforce and why does it help?",
+      "choices": [
+        "That the discriminator's loss cycles back to zero after each epoch",
+        "That translating A→B→A returns close to the original A, acting as an unsupervised pairing signal that constrains the mapping to be meaningful",
+        "That the two generators share weights so they remain consistent",
+        "That image colour histograms are preserved during translation"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "concept": "rnn",
+  "questions": [
+    {
+      "q": "What makes an RNN different from a standard feedforward network?",
+      "choices": [
+        "RNNs use convolutions instead of matrix multiplications",
+        "RNNs maintain a hidden state that carries information from previous time steps",
+        "RNNs are trained without backpropagation",
+        "RNNs process inputs in parallel"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What problem do LSTMs solve compared to vanilla RNNs?",
+      "choices": [
+        "LSTMs train faster on GPUs",
+        "LSTMs use gating mechanisms (input, forget, output) to preserve long-range dependencies and avoid vanishing gradients",
+        "LSTMs require less memory",
+        "LSTMs remove the need for an activation function"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why did transformers largely replace RNNs for NLP tasks?",
+      "choices": [
+        "RNNs do not support backpropagation",
+        "Transformers process the whole sequence in parallel with attention, while RNNs must process token-by-token",
+        "RNNs cannot handle variable-length sequences",
+        "Transformers use less memory than RNNs"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

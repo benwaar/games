@@ -1,0 +1,27 @@
+{
+  "concept": "latent-spaces",
+  "questions": [
+    {
+      "q": "What does it mean to 'interpolate in latent space'?",
+      "choices": [
+        "To blend two images at the pixel level",
+        "To linearly combine two latent codes and decode the result, producing a smooth transition between outputs",
+        "To reduce the dimensionality of an embedding",
+        "To visualise activations using t-SNE"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a disentangled latent space and why is it useful?",
+      "choices": [
+        "A space where all dimensions are orthogonal by construction",
+        "A space where individual latent dimensions correspond to independent, interpretable factors (e.g. pitch, timbre), making it possible to edit one attribute without changing others",
+        "A space with no redundant dimensions after PCA",
+        "A space trained without KL regularisation"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

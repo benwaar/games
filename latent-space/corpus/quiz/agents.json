@@ -1,0 +1,49 @@
+{
+  "concept": "agents",
+  "questions": [
+    {
+      "q": "What distinguishes an AI agent from a simple chatbot?",
+      "choices": [
+        "Agents use more parameters",
+        "Agents can plan, use tools, and act in loops across multiple steps",
+        "Agents do not use language models",
+        "Agents only work offline"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the ReAct pattern in agent design?",
+      "choices": [
+        "React.js integrated with an LLM",
+        "Alternating Reasoning and Acting steps — the model thinks, then calls a tool, then thinks again",
+        "Reactive programming applied to streaming LLM output",
+        "A method for training agents with reinforcement learning"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "Why is a tool-calling interface important for agents?",
+      "choices": [
+        "It makes agents faster",
+        "It gives the model a structured way to invoke external systems, grounding actions in real-world effects",
+        "It replaces the need for a system prompt",
+        "It limits the agent to a single action per turn"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the main risk of running an agent in an agentic loop without human oversight?",
+      "choices": [
+        "The model runs out of context",
+        "The agent can compound errors — a wrong early action leads to increasingly bad downstream steps",
+        "The loop always terminates incorrectly",
+        "Tool calls become non-deterministic"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

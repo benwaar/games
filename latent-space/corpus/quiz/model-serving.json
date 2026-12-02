@@ -1,0 +1,38 @@
+{
+  "concept": "model-serving",
+  "questions": [
+    {
+      "q": "What is the main purpose of an inference server in a production ML system?",
+      "choices": [
+        "To retrain the model on new data as requests arrive",
+        "To expose the trained model as an API endpoint that other systems can call without knowing about Python or PyTorch",
+        "To store training data securely near the model",
+        "To monitor model accuracy over time"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why might a serving layer collect individual requests and batch them before hitting the model?",
+      "choices": [
+        "To reduce the number of API endpoints needed",
+        "GPUs are underutilised on single requests; batching improves throughput by processing multiple requests together",
+        "Individual requests cannot be serialised to JSON",
+        "Batching is required by REST API standards"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is a 'cold start' problem in model serving?",
+      "choices": [
+        "The model performs poorly in cold weather data centres",
+        "Loading a model into memory takes time, so the first request after a new instance starts is slow",
+        "The model weights are frozen and cannot be updated after deployment",
+        "Autoscaling takes too long to spin up new replicas"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

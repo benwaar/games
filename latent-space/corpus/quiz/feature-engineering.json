@@ -1,0 +1,38 @@
+{
+  "concept": "feature-engineering",
+  "questions": [
+    {
+      "q": "Why is normalisation an important preprocessing step for feature engineering?",
+      "choices": [
+        "It converts categorical variables to numbers",
+        "It prevents features with large numeric ranges from dominating gradient updates during training",
+        "It removes duplicate rows from the dataset",
+        "It increases the number of features automatically"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is one-hot encoding used for categorical features like chess piece type?",
+      "choices": [
+        "It compresses the data to save memory",
+        "It prevents the model from treating arbitrary category numbers as a meaningful numeric order",
+        "It speeds up matrix multiplication in neural networks",
+        "It is required by all gradient descent algorithms"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "When might adding more features harm model performance?",
+      "choices": [
+        "When the dataset is too large for the model to process",
+        "When irrelevant or redundant features introduce noise and make it harder for the model to find the signal",
+        "When features are already normalised",
+        "When one-hot encoding is applied"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

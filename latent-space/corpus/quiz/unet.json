@@ -1,0 +1,27 @@
+{
+  "concept": "unet",
+  "questions": [
+    {
+      "q": "What is the purpose of skip connections in a U-Net?",
+      "choices": [
+        "To skip layers during training for regularisation (like dropout)",
+        "To copy encoder feature maps directly to the matching decoder stage, preserving spatial detail lost in downsampling",
+        "To allow gradients to skip batch normalisation",
+        "To connect the first and last layers for residual learning"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is U-Net's architecture described as an encoder-decoder rather than just a CNN?",
+      "choices": [
+        "It uses separate optimisers for encoding and decoding",
+        "It first compresses spatial resolution (encoder) then expands back to full resolution (decoder), producing output the same size as the input",
+        "It encodes text and decodes images",
+        "It uses two independent networks trained adversarially"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

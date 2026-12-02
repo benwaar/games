@@ -1,0 +1,49 @@
+{
+  "concept": "embeddings",
+  "questions": [
+    {
+      "q": "What property makes embeddings useful?",
+      "choices": [
+        "They are always integers",
+        "Similar things are close together in the vector space",
+        "They reduce model accuracy",
+        "They only work for text"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does it mean for embeddings to have semantic arithmetic?",
+      "choices": [
+        "You can sort embeddings alphabetically",
+        "Vector operations on embeddings can capture semantic relationships (e.g. king - man + woman ≈ queen)",
+        "Embeddings can be multiplied to increase precision",
+        "Semantic arithmetic means embeddings are compressed"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "How is cosine similarity used with embeddings?",
+      "choices": [
+        "It measures the Euclidean distance between two embedding vectors",
+        "It measures the angle between vectors, capturing directional similarity regardless of magnitude",
+        "It computes the dot product and subtracts the norms",
+        "It is used to train the embedding layer"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is a token embedding in a transformer?",
+      "choices": [
+        "A one-hot vector for each word in the vocabulary",
+        "A dense vector lookup that maps each token ID to a learned fixed-size vector",
+        "A hash of the input text",
+        "A convolution applied to the input sequence"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

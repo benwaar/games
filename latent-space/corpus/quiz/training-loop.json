@@ -1,0 +1,38 @@
+{
+  "concept": "training-loop",
+  "questions": [
+    {
+      "q": "What is the correct order of steps in a single training iteration?",
+      "choices": [
+        "Backward pass → forward pass → loss computation → optimiser step",
+        "Forward pass → loss computation → backward pass → optimiser step",
+        "Loss computation → forward pass → optimiser step → backward pass",
+        "Optimiser step → forward pass → backward pass → loss computation"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What does the backward pass compute?",
+      "choices": [
+        "Predictions for the previous batch",
+        "Gradients — how much each weight contributed to the loss, used to update the weights",
+        "The validation loss for the current epoch",
+        "The order in which layers should be updated"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What symptom suggests the learning rate is set too high?",
+      "choices": [
+        "Training loss decreases very slowly over many epochs",
+        "Loss explodes or oscillates wildly instead of decreasing steadily",
+        "Validation accuracy is higher than training accuracy",
+        "The model predicts the same class for every input"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

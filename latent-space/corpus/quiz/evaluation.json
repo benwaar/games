@@ -1,0 +1,38 @@
+{
+  "concept": "evaluation",
+  "questions": [
+    {
+      "q": "Why can accuracy be a misleading metric on an imbalanced dataset?",
+      "choices": [
+        "Accuracy is only defined for binary classification",
+        "A model predicting the majority class every time can score very high accuracy while being useless",
+        "Accuracy requires a separate validation set to compute",
+        "Imbalanced datasets make accuracy computation too slow"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is the purpose of the held-out test set?",
+      "choices": [
+        "To tune hyperparameters during training",
+        "To provide an honest, unbiased estimate of performance after all training decisions are made",
+        "To augment the training data with unseen examples",
+        "To measure how fast the model runs at deployment"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "A model has high training accuracy but much lower validation accuracy. What does this indicate?",
+      "choices": [
+        "The learning rate is too low",
+        "The model has overfit — it memorised the training data rather than learning generalisable patterns",
+        "The validation set is too small to give reliable estimates",
+        "The model architecture is too shallow"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "concept": "attention",
+  "questions": [
+    {
+      "q": "In the attention mechanism, what do Query, Key, and Value represent?",
+      "choices": [
+        "Database operations on stored knowledge",
+        "Three types of neural network layers",
+        "Q asks what to look for, K says what it contains, V gives the content",
+        "Encryption keys for secure inference"
+      ],
+      "answer": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "Why is attention scaled by the square root of the key dimension?",
+      "choices": [
+        "To ensure the dot products stay small and softmax has well-behaved gradients",
+        "To speed up matrix multiplication",
+        "To normalise the value vectors",
+        "To match the embedding dimension"
+      ],
+      "answer": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is multi-head attention?",
+      "choices": [
+        "Running attention in multiple layers sequentially",
+        "Running multiple attention operations in parallel with different learned projections, then concatenating",
+        "Using multiple softmax functions on the same keys",
+        "Applying attention only to the first token"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is causal (masked) self-attention used for?",
+      "choices": [
+        "Attending only to the most important tokens",
+        "Preventing a position from attending to future positions, used in auto-regressive generation",
+        "Masking padding tokens in a batch",
+        "Reducing the attention computation to O(n) complexity"
+      ],
+      "answer": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

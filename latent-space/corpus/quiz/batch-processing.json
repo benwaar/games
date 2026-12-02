@@ -1,0 +1,38 @@
+{
+  "concept": "batch-processing",
+  "questions": [
+    {
+      "q": "Why does processing data in batches speed up GPU training compared to processing one sample at a time?",
+      "choices": [
+        "GPUs can skip unnecessary samples in a batch",
+        "GPUs are optimised for matrix operations and run a batch of samples nearly as fast as a single sample",
+        "Batching automatically reduces the learning rate",
+        "The loss function only works on batches, not single samples"
+      ],
+      "answer": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "q": "What is a common trade-off of using very large batch sizes during training?",
+      "choices": [
+        "Gradients become noisier and training becomes unstable",
+        "The model runs out of training data faster",
+        "Smoother gradients but potentially worse generalisation at test time",
+        "Backpropagation becomes impossible above batch size 128"
+      ],
+      "answer": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "q": "What is the difference between offline batch processing and online learning?",
+      "choices": [
+        "Offline uses CPUs; online uses GPUs",
+        "Offline processes all data upfront; online updates on each new sample as it arrives",
+        "Online learning requires a larger batch size to be stable",
+        "Offline processing skips the validation step"
+      ],
+      "answer": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}
