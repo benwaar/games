@@ -5,6 +5,15 @@ export interface FrontmatterData {
   [key: string]: string | string[];
 }
 
+export type MasteryLevel = 0 | 1 | 2 | 3;
+
+export const MASTERY_LABELS: Record<MasteryLevel, string> = {
+  0: 'gap',
+  1: 'learning',
+  2: 'applied',
+  3: 'solid',
+};
+
 export interface CorpusEntry {
   id: string;
   title: string;
@@ -81,4 +90,25 @@ export function readAllCorpus(corpusDir: string): CorpusEntry[] {
 
 export function existingIds(corpusDir: string): Set<string> {
   return new Set(readAllCorpus(corpusDir).map(e => e.id));
+}
+
+export interface MasteryEvidence {
+  hasCorpusBody: boolean;
+  hasExplainer: boolean;
+  hasQuiz: boolean;
+  explainerCount: number;
+}
+
+export function inferMastery(status: string | undefined, evidence: MasteryEvidence): MasteryLevel {
+  if (status === 'solid') return 3;
+
+  const { hasCorpusBody, hasExplainer, hasQuiz } = evidence;
+
+  // applied: has a matching explainer from project work
+  if (hasExplainer) return 2;
+
+  // learning: has corpus write-up or quiz (reference material, not hands-on)
+  if (hasCorpusBody || hasQuiz || status === 'learning') return 1;
+
+  return 0;
 }
