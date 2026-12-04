@@ -7,8 +7,18 @@ Hands-on machine learning and game AI projects — understanding algorithms by b
 | Project | What | Stack | Status |
 |---------|------|-------|--------|
 | [Lipu](lipu/) | Card game AI — TD learning → deep RL → distillation | Python, PyTorch, Flutter, WASM, Z80 | ✅ |
-| [Akesi](akesi/) | Arena shooter — ML-driven enemy AI, 7-phase learn-by-building | C, Python, scikit-learn, WASM, Z80 | 🔧 |
+| [Akesi](akesi/) | Arena shooter — ML-driven enemy AI, 7-phase learn-by-building | C, Python, scikit-learn, WASM, Z80 | ✅ |
 | [Latent Space](latent-space/) | AI knowledge graph → GNN study | TypeScript, D3.js, PyTorch Geometric | ✅ |
+
+---
+
+## Explore the Aerythen Universe
+
+Akesi and Lipu are being developed further as games in the [Aerythen](https://aerythen.com) universe — a Command Line Punk world created by [David Benoy](https://aerythen.com).
+
+* 🎮 **Play the Lipu demo:** [Aerythen Interactive Demo](https://aerythen.com/demo)
+* 🎵 **Listen to the Soundtrack:** [Aerythen Soundtrack](https://song.link/jtmzgwknhjt8g)
+* 📖 **Read the novel:** [Lipu — An Aerythen Novel](https://mybook.to/utala)
 
 ---
 
@@ -28,9 +38,9 @@ Card game AI for a competitive 2-player tactical duel. Reinforcement learning fr
 
 Arena shooter in C with ML-driven enemy AI. Compiles to native (gcc), WASM (Emscripten), and Z80 (ZX Spectrum 48K).
 
-`decision trees` · `k-means` · `gradient boosting` · `fixed-point ML` · `C` · `WASM` · `Z80`
+`decision trees` · `regression` · `k-means` · `gradient boosting` · `fixed-point ML` · `RAG` · `structured output` · `multi-provider LLM`
 
-7 phases, 67 exercises, each introducing ~5–15 lines of new code. Train AI in Python, distil to fixed-point C. Includes a RAG-powered tutor REPL for guided learning.
+Four enemy types, each driven by a different ML model trained in Python and distilled to fixed-point C. 7 phases, 67 exercises. Includes a RAG-powered tutor REPL with structured output via `instructor` + `pydantic`, multi-provider support (Ollama local / API gateway), and a builder that generates code with compile-check-retry.
 
 [Project folder](./akesi/)
 
@@ -44,21 +54,11 @@ A knowledge graph that grows into a Graph Neural Network study. **[Try it live �
 
 [![Latent Space — knowledge graph](latent-space/screenshot.png)](https://benwaar.github.io/games/latent-space/)
 
-61-node corpus of AI/ML concepts and milestones, visualised as an interactive force-directed graph. Five views — Tree, Timeline, Quiz, Explore (text adventure with quiz gates), and Challenge (60s timed). Spaced repetition tracks what you know and when to review.
+64-node corpus of AI/ML concepts and milestones, visualised as an interactive force-directed graph. Five views — Tree, Timeline, Quiz, Explore (text adventure with quiz gates), and Challenge (60s timed). Spaced repetition tracks what you know and when to review.
 
 The corpus is also the dataset for GNN experiments: node embeddings, link prediction (found 6 missing edges), community detection, and a study-path recommender.
 
 [Project folder](./latent-space/) · [GNN comparison report](./latent-space/gnn/COMPARISON.md)
-
----
-
-## Explore the Aerythen Universe
-
-Akesi and Lipu are being developed further as games in the [Aerythen](https://aerythen.com) universe — a Command Line Punk world created by [David Benoy](https://aerythen.com).
-
-* 🎮 **Play the demo:** [Aerythen Interactive Demo](https://aerythen.com/demo)
-* 🎵 **Listen to the Soundtrack:** [Aerythen Soundtrack](https://song.link/jtmzgwknhjt8g)
-* 📖 **Read the novel:** [Lipu — An Aerythen Novel](https://mybook.to/utala)
 
 ---
 

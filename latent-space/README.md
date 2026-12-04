@@ -22,7 +22,7 @@ The graph visualisation (D3 force layout) is the first step — something tangib
 
 ## Current state
 
-- **44 entries** (26 concepts, 18 timeline), **80 edges**
+- **64 entries** (46 concepts, 18 timeline), **131 edges**
 - Domain tags: `games`, `music`, `foundations`, `deployment`
 - Corpus pipeline: search → curate → fetch → condense → gap analysis
 - Gap analysis cross-references explainers across games and music repos
@@ -55,5 +55,5 @@ search → curate → fetch → condense → build → gap analysis
 - D3.js v7 (force graph, loaded via CDN)
 - Static HTML/CSS/JS (no framework, no bundler)
 - GitHub Pages (via music repo `docs/latent-space/`)
-- Future: PyTorch Geometric for GNN experiments
+- PyTorch Geometric (GNN experiments)
 

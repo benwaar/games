@@ -2,17 +2,28 @@
 
 Arena shooter with ML-driven enemy AI. Written in C — compiles to **native** (gcc), **WASM** (Emscripten), and **Z80** (ZX Spectrum 48K via z88dk).
 
-## Aims
+`decision trees` · `regression` · `k-means` · `gradient boosting` · `fixed-point ML` · `RAG` · `structured output` · `multi-provider LLM`
 
-### For the LEARNER
+## What we learned
 
-1. **Learn classic ML** — decision trees, regression, clustering, boosting. Train in Python, distil to C.
-2. **Run on three platforms** — same C core compiles to native, WASM, and Z80 (`.tap` → real Spectrum).
-3. **Fixed-point everything** — no floats in game code. 8.8 fixed-point arithmetic throughout.
-   
-### For the Repo Developer
+### Classic ML — train in Python, deploy in C
 
-4. **Learn local LLM tooling** — RAG tutor over the knowledge corpus, structured output via `instructor` + `pydantic`, multi-provider (Ollama local / gateway).
+- **Decision trees** → if/else chains. Gini splitting, max-depth pruning, exported as C constants.
+- **Linear regression** → fixed-point multiply-accumulate. Weights trained in scikit-learn, converted to 8.8 integers.
+- **K-means clustering** → centroid lookup tables. Trained offline, stored as fixed-point arrays the game walks at runtime.
+- **Gradient boosting** → health-bracket state machine. Ensemble of shallow trees distilled to a single decision function.
+- **Feature engineering** — game state (distances, angles, health) encoded as fixed-point inputs. Same features across all four enemy types.
+- **No floats in game code** — 8.8 fixed-point arithmetic throughout. The Z80 has no FPU; software floats cost hundreds of cycles per op.
+- **Three targets from one codebase** — platform abstraction (`platform.h`) lets the same C core compile to gcc, Emscripten, and z88dk.
+
+### Local LLM tooling — RAG, structured output, multi-provider
+
+- **RAG corpus search** — knowledge markdown split on `---`, embedded with `nomic-embed-text` via Ollama, cosine similarity search over flat numpy arrays. No vector database needed at 31 chunks.
+- **Structured output** — `pydantic` models define response shapes (`TutorResponse`, `BuilderResponse`). `instructor` wraps the LLM client to constrain output to valid JSON matching the schema.
+- **Regex fallback** — when structured output fails (common with local models), raw text is parsed with regex extractors. Every response model has a matching fallback.
+- **Multi-provider** — Ollama (local, qwen3:8b), Claude (API gateway), GLM (OpenAI-compatible gateway). Switching is one command (`/switch claude-gw`). All calling code is provider-agnostic.
+- **Builder with compile gates** — LLM generates C code one exercise step at a time (~5-15 lines), writes files, runs `make`. On compile failure, feeds errors back and retries up to 2x.
+- **Tutor REPL** — interactive study shell with RAG-grounded answers, conversation history, phase-aware retrieval, challenge generation.
 
 ## Game
 
@@ -60,10 +71,10 @@ bash setup.sh                            # check/install deps, build z88dk
 bash reference/scripts/play-native.sh    # play the reference game
 bash reference/scripts/smoke.sh          # headless smoke test
 bash reference/scripts/smoke.sh --watch  # watch it play itself
-make test                                # 48 tests (24 C + 24 Python)
+make test                                # 128 tests (24 C + 104 Python)
 make study                               # start the ML tutor (needs Ollama)
 ```
 
 ## Status
 
-Reference implementation complete (phases 1–7). Study plan written. See [LOG.md](LOG.md) for session history.
+Complete. Reference implementation (phases 1–7), 67 exercises, RAG tutor, builder with compile gates, 128 tests passing. See [LOG.md](LOG.md) for session history.

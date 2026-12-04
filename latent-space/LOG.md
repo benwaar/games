@@ -1,5 +1,17 @@
 # Session Log
 
+## Project complete (2026-12-04)
+
+7 phases complete. 64 nodes (46 concepts, 18 timeline), 131 edges, 5 views, GNN study done, deployed to GitHub Pages.
+
+### Future ideas
+
+- Grow corpus to 200+ nodes — improves GNN minority domain classification
+- Text features for classification — encode titles/summaries as embeddings
+- Temporal GNN — predict "what comes next" from date ordering
+
+---
+
 ## Session 10 — UI polish, GNN text features, evidence-based mastery (2026-12-04)
 
 Branch: `feature/no-ticket-latent-space-improvements`

@@ -1,5 +1,17 @@
 # Log
 
+## Project complete (2026-12-04)
+
+7 phases, 67 exercises, 4 ML-driven enemy types, 3 build targets (native/WASM/Z80). RAG tutor and code builder both working end-to-end.
+
+### Known rough edges (not blocking)
+
+- Exercise 2.3 design: `game_update` calls `player_update` before step 2.4 creates the stub — linker error
+- Builder prompt ~11K tokens, close to Ollama's 4K output budget — truncation on step 2.1
+- Tutor `/phase` content quality with Ollama is off-topic for early phases
+
+---
+
 ## Session: 2026-11-27 — Experience polish
 
 ### What we did

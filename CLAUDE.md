@@ -5,8 +5,8 @@
 | Project | What | Status |
 |---------|------|--------|
 | [lipu](lipu/) | Card game AI — RL, distillation, Flutter/WASM/Z80 | ✅ |
-| [akesi](akesi/) | Arena shooter — decision trees, boosting, C/WASM/Z80 | 🔧 |
-| [latent-space](latent-space/) | AI knowledge explorer — corpus, graph, quiz | 🔧 |
+| [akesi](akesi/) | Arena shooter — decision trees, boosting, C/WASM/Z80 | ✅ |
+| [latent-space](latent-space/) | AI knowledge explorer — corpus, graph, quiz | ✅ |
 
 ## Folder conventions
 
