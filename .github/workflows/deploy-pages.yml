@@ -28,6 +28,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout music repo (sibling — explainers feed mastery inference)
+        uses: actions/checkout@v4
+        with:
+          repository: benwaar/music
+          path: ../music
+
+      - name: Checkout tpp repo (sibling — explainers feed mastery inference)
+        uses: actions/checkout@v4
+        with:
+          repository: benwaar/tpp
+          path: ../tpp
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -63,7 +75,7 @@ jobs:
           cd latent-space
           npm ci
           npx tsx src/build.ts
-          cp src/index.html src/styles.css dist/
+          cp src/index.html src/styles.css src/favicon.png dist/
 
       # --- Merge into single site ---
       - name: Assemble site
