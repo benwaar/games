@@ -25,12 +25,13 @@
         <button id="export-btn" title="Download a markdown progress report">Export</button>
       </nav>
       <div id="search-bar">
-        <input type="text" id="search-input" placeholder="Search concepts..." autocomplete="off" aria-label="Search concepts">
+        <input type="text" id="search-input" placeholder="Search concepts and explainers..." autocomplete="off" aria-label="Search concepts and explainers">
         <button id="search-clear" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
       </div>
     </header>
 
     <main>
+      <div id="views-wrap">
       <div id="tree-view" class="view active">
         <div id="graph-legend">
           <span class="legend-item"><span class="legend-dot status-solid"></span>Solid</span>
@@ -89,27 +90,16 @@
       </div>
 
       <div id="explore-view" class="view">
-        <div id="explore-container">
-          <div id="explore-header">
-            <div id="explore-counter"></div>
-          </div>
-          <div id="explore-node-card">
-            <div id="explore-location"></div>
-            <div id="explore-node-status"></div>
-            <div id="explore-mastery"></div>
-            <div id="explore-summary"></div>
-            <div id="explore-connections-label">Connections:</div>
-            <div id="explore-connections"></div>
-          </div>
-          <div id="explore-quiz-gate" class="hidden">
-            <div id="explore-quiz-question"></div>
-            <div id="explore-quiz-choices"></div>
-            <div id="explore-quiz-feedback" class="hidden"></div>
-          </div>
+        <div id="explore-main">
           <div id="explore-start-screen">
             <h2>Explore the Graph</h2>
             <p>Navigate the concept graph like a text adventure. Answer questions to unlock connections.</p>
-            <button id="explore-start-btn">Start at Neural Networks</button>
+            <div id="explore-start-options"></div>
+          </div>
+          <div id="explore-left" class="hidden">
+            <div id="explore-counter"></div>
+            <div id="explore-connections-label">Connections:</div>
+            <div id="explore-connections"></div>
           </div>
         </div>
       </div>
@@ -161,16 +151,27 @@
           </div>
         </div>
       </div>
+      </div>
 
       <aside id="detail-panel" class="hidden">
         <button id="close-panel">&times;</button>
-        <h2 id="detail-title"></h2>
-        <span id="detail-status"></span>
-        <span id="detail-date"></span>
-        <div id="detail-mastery"></div>
-        <div id="detail-tags"></div>
-        <p id="detail-summary"></p>
-        <div id="detail-requires"></div>
+        <div id="detail-content">
+          <h2 id="detail-title"></h2>
+          <span id="detail-status"></span>
+          <span id="detail-date"></span>
+          <div id="detail-mastery"></div>
+          <div id="detail-mastery-reason" class="mastery-reason"></div>
+          <div id="detail-tags"></div>
+          <p id="detail-summary"></p>
+          <div id="detail-requires"></div>
+          <div id="detail-explainers"></div>
+        </div>
+        <div id="detail-quiz" class="hidden">
+          <h2 id="detail-quiz-title"></h2>
+          <div id="detail-quiz-question"></div>
+          <div id="detail-quiz-choices"></div>
+          <div id="detail-quiz-feedback" class="hidden"></div>
+        </div>
       </aside>
     </main>
     <div id="keyboard-hint">Press 1–5 to switch views &nbsp;·&nbsp; Esc = Tree</div>
@@ -226,22 +227,43 @@
     }
 
     // === CONCEPT MASTERY ===
+    const STATUS_LEVELS = { gap: 0, learning: 1, applied: 2, solid: 3 };
+    const STATUS_LABELS = ['Gap', 'Learning', 'Applied', 'Solid'];
+
     function masteryCount(conceptId) {
       const p = progress[conceptId];
       return p ? Math.min(p.correct, 3) : 0;
     }
 
-    function renderMasteryBar(conceptId) {
-      const p = progress[conceptId];
-      const correct = p ? p.correct : 0;
-      const level = Math.min(correct, 3);
-      const colorClass = correct >= 3 ? 'mastery-solid' : correct >= 1 ? 'mastery-learning' : 'mastery-gap';
+    function renderExperienceBar(status) {
+      const level = STATUS_LEVELS[status] || 0;
+      const colorClass = level >= 3 ? 'mastery-solid' : level >= 2 ? 'mastery-applied' : level >= 1 ? 'mastery-learning' : 'mastery-gap';
       const segments = [1, 2, 3].map(i =>
         `<span class="mastery-segment ${i <= level ? 'mastery-filled ' + colorClass : 'mastery-empty'}"></span>`
       ).join('');
       return `<div class="mastery-bar-wrap">
-        <span class="mastery-label">Mastery: ${level}/3</span>
+        <span class="mastery-label">Study</span>
         <div class="mastery-segments">${segments}</div>
+      </div>`;
+    }
+
+    function renderQuizBar(conceptId) {
+      const p = progress[conceptId];
+      const correct = p ? Math.min(p.correct, 3) : 0;
+      const colorClass = correct >= 3 ? 'mastery-solid' : correct >= 1 ? 'mastery-learning' : 'mastery-gap';
+      const segments = [1, 2, 3].map(i =>
+        `<span class="mastery-segment ${i <= correct ? 'mastery-filled ' + colorClass : 'mastery-empty'}"></span>`
+      ).join('');
+      return `<div class="mastery-bar-wrap">
+        <span class="mastery-label">Quiz ${correct}/3</span>
+        <div class="mastery-segments">${segments}</div>
+      </div>`;
+    }
+
+    function renderMasteryBar(conceptId, status) {
+      return `<div class="mastery-bars">
+        ${renderExperienceBar(status)}
+        ${renderQuizBar(conceptId)}
       </div>`;
     }
     // === END CONCEPT MASTERY ===
@@ -254,6 +276,11 @@
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(`${btn.dataset.view}-view`).classList.add('active');
+        // On mobile the panel overlays full-screen, so always hide on view switch
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile || (btn.dataset.view !== 'tree' && btn.dataset.view !== 'timeline')) {
+          document.getElementById('detail-panel').classList.add('hidden');
+        }
       });
     });
 
@@ -281,10 +308,14 @@
 
       svg.attr('width', width).attr('height', height);
 
-      // Merge quiz-driven status into graph nodes
+      // Merge quiz-driven status into graph nodes — take the higher of quiz vs corpus
       const nodesWithStatus = data.nodes.map(n => {
         const quizStatus = conceptQuizStatus(n.id);
-        return { ...n, status: quizStatus || n.status || 'gap' };
+        const corpusStatus = n.status || 'gap';
+        const quizLevel = STATUS_LEVELS[quizStatus] ?? 0;
+        const corpusLevel = STATUS_LEVELS[corpusStatus] ?? 0;
+        const best = quizLevel >= corpusLevel ? (quizStatus || corpusStatus) : corpusStatus;
+        return { ...n, status: best };
       });
 
       const simulation = d3.forceSimulation(nodesWithStatus)
@@ -318,8 +349,27 @@
         )
         .on('click', (e, d) => showDetail(d));
 
-      node.append('circle')
-        .attr('r', d => d.type === 'concept' ? 20 : 14);
+      node.each(function(d) {
+        const el = d3.select(this);
+        if (d.type === 'timeline') {
+          const s = 22, hs = s / 2;
+          el.append('rect')
+            .attr('width', s).attr('height', s)
+            .attr('x', -hs).attr('y', -hs)
+            .attr('rx', 3).attr('ry', 3);
+          el.on('mouseenter', function() {
+            d3.select(this).select('rect')
+              .transition().duration(150)
+              .attr('width', 30).attr('height', 30).attr('x', -15).attr('y', -15);
+          }).on('mouseleave', function() {
+            d3.select(this).select('rect')
+              .transition().duration(150)
+              .attr('width', s).attr('height', s).attr('x', -hs).attr('y', -hs);
+          });
+        } else {
+          el.append('circle').attr('r', 20);
+        }
+      });
 
       node.append('text')
         .text(d => d.title)
@@ -340,20 +390,52 @@
     function showDetail(d) {
       const panel = document.getElementById('detail-panel');
       panel.classList.remove('hidden');
+      document.getElementById('detail-content').classList.remove('hidden');
+      document.getElementById('detail-quiz').classList.add('hidden');
       document.getElementById('detail-title').textContent = d.title;
       const statusText = d.type === 'timeline' ? 'timeline' : (d.status || 'gap');
       document.getElementById('detail-status').textContent = statusText;
       document.getElementById('detail-status').className = `status-badge ${statusText}`;
       document.getElementById('detail-date').textContent = d.date;
       // === CONCEPT MASTERY ===
-      document.getElementById('detail-mastery').innerHTML = d.type === 'concept' ? renderMasteryBar(d.id) : '';
+      document.getElementById('detail-mastery').innerHTML = d.type === 'concept' ? renderMasteryBar(d.id, d.status) : '';
+      document.getElementById('detail-mastery-reason').textContent = d.masteryReason || '';
       // === END CONCEPT MASTERY ===
       document.getElementById('detail-summary').textContent = d.summary;
       document.getElementById('detail-tags').innerHTML = (d.tags || [])
         .map(t => `<span class="tag">${t}</span>`).join('');
-      const reqs = d.requires || d.relates || [];
-      document.getElementById('detail-requires').innerHTML = reqs.length
-        ? `<p class="requires">Connects to: ${reqs.join(', ')}</p>` : '';
+
+      const connections = [...(d.requires || []), ...(d.relates || [])];
+      const reqEl = document.getElementById('detail-requires');
+      if (connections.length) {
+        const links = connections.map(id => {
+          const target = graph.nodes.find(n => n.id === id);
+          const label = target ? target.title : id;
+          return `<a href="#" class="detail-link" data-id="${id}">${label}</a>`;
+        }).join(', ');
+        reqEl.innerHTML = `<p class="requires">Connects to: ${links}</p>`;
+        reqEl.querySelectorAll('.detail-link').forEach(a => {
+          a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = graph.nodes.find(n => n.id === a.dataset.id);
+            if (target) showDetail(target);
+          });
+        });
+      } else {
+        reqEl.innerHTML = '';
+      }
+
+      const explainerEl = document.getElementById('detail-explainers');
+      const explainers = d.explainers || [];
+      if (explainers.length) {
+        explainerEl.innerHTML = `<p class="explainers-label">Explainers:</p>` +
+          explainers.map(e => {
+            if (e.url) return `<a href="${e.url}" target="_blank" rel="noopener" class="explainer-chip">${e.project}: ${e.title}</a>`;
+            return `<span class="explainer-chip">${e.project}: ${e.title}</span>`;
+          }).join('');
+      } else {
+        explainerEl.innerHTML = '';
+      }
     }
 
     document.getElementById('close-panel').addEventListener('click', () => {
@@ -367,8 +449,18 @@
 
       const list = document.getElementById('timeline-list');
       list.innerHTML = events.map(renderTimelineEntry).join('');
+      wireTimelineClicks();
 
       setupTimelineFilter(events);
+    }
+
+    function wireTimelineClicks() {
+      document.querySelectorAll('.timeline-entry').forEach(el => {
+        el.addEventListener('click', () => {
+          const node = graph.nodes.find(n => n.id === el.dataset.id);
+          if (node) showDetail(node);
+        });
+      });
     }
 
     function entryDateMonth(e) {
@@ -405,6 +497,7 @@
         : events;
 
       list.innerHTML = filtered.map(renderTimelineEntry).join('');
+      wireTimelineClicks();
     }
 
     function setupTimelineFilter(events) {
@@ -583,19 +676,15 @@
       exploreVisited.add(nodeId);
       saveExplored();
 
+      // Show left panel, hide start screen, hide detail panel until connection clicked
+      document.getElementById('explore-left').classList.remove('hidden');
+      document.getElementById('explore-start-screen').classList.add('hidden');
+      document.getElementById('detail-panel').classList.add('hidden');
+
+      // Left panel — counter + connections list
       const totalConcepts = exploreGraph.nodes.filter(n => n.type === 'concept').length;
       document.getElementById('explore-counter').textContent =
         `Explored: ${exploreVisited.size} / ${totalConcepts} concepts`;
-
-      document.getElementById('explore-location').textContent = `📍 ${node.title}`;
-      const statusEl = document.getElementById('explore-node-status');
-      const quizStatus = conceptQuizStatus(nodeId) || node.status || 'gap';
-      statusEl.textContent = `status: ${quizStatus}`;
-      statusEl.className = `explore-status-badge ${quizStatus}`;
-      // === CONCEPT MASTERY ===
-      document.getElementById('explore-mastery').innerHTML = renderMasteryBar(nodeId);
-      // === END CONCEPT MASTERY ===
-      document.getElementById('explore-summary').textContent = node.summary || '';
 
       const connections = getConnections(nodeId);
       const connEl = document.getElementById('explore-connections');
@@ -620,8 +709,6 @@
         });
       }
 
-      document.getElementById('explore-quiz-gate').classList.add('hidden');
-      document.getElementById('explore-quiz-feedback').classList.add('hidden');
       explorePendingEdge = null;
     }
 
@@ -645,14 +732,18 @@
 
       if (!q) return;
 
-      const gate = document.getElementById('explore-quiz-gate');
-      gate.classList.remove('hidden');
+      // Show quiz in the detail panel
+      const panel = document.getElementById('detail-panel');
+      panel.classList.remove('hidden');
+      document.getElementById('detail-content').classList.add('hidden');
+      document.getElementById('detail-quiz').classList.remove('hidden');
 
       const target = exploreGraph.nodes.find(n => n.id === targetId);
-      document.getElementById('explore-quiz-question').textContent =
-        `🔒 Unlock path to ${target ? target.title : targetId}: ${q.q}`;
+      document.getElementById('detail-quiz-title').textContent =
+        `Unlock: ${target ? target.title : targetId}`;
+      document.getElementById('detail-quiz-question').textContent = q.q;
 
-      const choicesEl = document.getElementById('explore-quiz-choices');
+      const choicesEl = document.getElementById('detail-quiz-choices');
       choicesEl.innerHTML = q.choices.map((c, i) =>
         `<button class="explore-quiz-choice" data-idx="${i}" data-qconcept="${q.concept}" data-answer="${q.answer}">${c}</button>`
       ).join('');
@@ -666,7 +757,7 @@
         });
       });
 
-      document.getElementById('explore-quiz-feedback').classList.add('hidden');
+      document.getElementById('detail-quiz-feedback').classList.add('hidden');
     }
 
     function handleExploreAnswer(correct, conceptId) {
@@ -683,9 +774,9 @@
       }
       saveProgress();
 
-      const feedbackEl = document.getElementById('explore-quiz-feedback');
+      const feedbackEl = document.getElementById('detail-quiz-feedback');
       feedbackEl.classList.remove('hidden');
-      document.getElementById('explore-quiz-gate').querySelectorAll('.explore-quiz-choice')
+      document.getElementById('detail-quiz-choices').querySelectorAll('.explore-quiz-choice')
         .forEach(b => { b.disabled = true; });
 
       if (correct) {
@@ -702,7 +793,7 @@
         feedbackEl.className = 'incorrect';
         // Re-enable after delay
         setTimeout(() => {
-          document.getElementById('explore-quiz-gate').querySelectorAll('.explore-quiz-choice')
+          document.getElementById('detail-quiz-choices').querySelectorAll('.explore-quiz-choice')
             .forEach(b => { b.disabled = false; });
           feedbackEl.classList.add('hidden');
         }, 1500);
@@ -713,14 +804,44 @@
       exploreGraph = data;
       exploreQuestions = questions;
 
-      document.getElementById('explore-start-btn').addEventListener('click', () => {
-        document.getElementById('explore-start-screen').classList.add('hidden');
-        document.getElementById('explore-node-card').style.display = 'block';
-        renderExploreNode('neural-networks');
-      });
+      const optionsEl = document.getElementById('explore-start-options');
+      const concepts = data.nodes.filter(n => n.type === 'concept');
+      const options = [];
 
-      // Allow clicking graph nodes to start explore from that node
-      // (handled after renderTree sets up node clicks)
+      // Continue from last visited
+      const lastVisited = [...exploreVisited].pop();
+      if (lastVisited) {
+        const node = concepts.find(n => n.id === lastVisited);
+        if (node) options.push({ id: node.id, label: `Continue: ${node.title}`, primary: true });
+      }
+
+      // Random unvisited gap concept
+      const gaps = concepts.filter(n => !exploreVisited.has(n.id) && (n.status === 'Gap' || n.status === 'gap'));
+      if (gaps.length) {
+        const pick = gaps[Math.floor(Math.random() * gaps.length)];
+        options.push({ id: pick.id, label: `Discover: ${pick.title}`, primary: !lastVisited });
+      }
+
+      // Neural Networks as a safe default
+      if (!options.some(o => o.id === 'neural-networks')) {
+        options.push({ id: 'neural-networks', label: 'Start: Neural Networks', primary: options.length === 0 });
+      }
+
+      // Random concept
+      const randomPick = concepts[Math.floor(Math.random() * concepts.length)];
+      if (randomPick && !options.some(o => o.id === randomPick.id)) {
+        options.push({ id: randomPick.id, label: `Random: ${randomPick.title}`, primary: false });
+      }
+
+      optionsEl.innerHTML = options.map(o =>
+        `<button class="explore-start-btn${o.primary ? '' : ' secondary'}" data-id="${o.id}">${o.label}</button>`
+      ).join('');
+
+      optionsEl.querySelectorAll('.explore-start-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderExploreNode(btn.dataset.id);
+        });
+      });
     }
 
     // === CHALLENGE MODE ===
@@ -1023,6 +1144,8 @@
       // --- Keyboard navigation ---
       const VIEW_KEYS = { '1': 'tree', '2': 'timeline', '3': 'quiz', '4': 'explore', '5': 'challenge' };
 
+      const SEARCHABLE_VIEWS = new Set(['tree', 'timeline']);
+
       function switchToView(name) {
         document.querySelectorAll('#view-toggle button').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1030,6 +1153,11 @@
         if (!btn) return;
         btn.classList.add('active');
         document.getElementById(`${name}-view`).classList.add('active');
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile || (name !== 'tree' && name !== 'timeline')) {
+          document.getElementById('detail-panel').classList.add('hidden');
+        }
+        updateSearchState(name);
       }
 
       document.addEventListener('keydown', (e) => {
@@ -1061,8 +1189,16 @@
 
       function filterTree(q) {
         if (typeof d3 === 'undefined') return;
+        const explainerHitConcepts = new Set();
+        if (q && graph.explainers) {
+          for (const e of graph.explainers) {
+            if (e.title.toLowerCase().includes(q) || e.project.toLowerCase().includes(q)) {
+              for (const cid of e.concepts) explainerHitConcepts.add(cid);
+            }
+          }
+        }
         d3.selectAll('.node').each(function (d) {
-          const hit = !q || (d.title && d.title.toLowerCase().includes(q));
+          const hit = !q || (d.title && d.title.toLowerCase().includes(q)) || explainerHitConcepts.has(d.id);
           d3.select(this).classed('node-search-dimmed', !hit);
         });
       }
@@ -1116,13 +1252,32 @@
       // Re-apply filter when switching views via nav buttons
       document.querySelectorAll('#view-toggle button').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (uiSearchQuery && btn.dataset.view) setTimeout(reapplyFilter, 30);
+          if (btn.dataset.view) {
+            updateSearchState(btn.dataset.view);
+            if (uiSearchQuery) setTimeout(reapplyFilter, 30);
+          }
         });
       });
 
       // Search input
       const searchInput = document.getElementById('search-input');
       const clearBtn    = document.getElementById('search-clear');
+
+      function updateSearchState(viewName) {
+        const searchable = SEARCHABLE_VIEWS.has(viewName);
+        searchInput.disabled = !searchable;
+        searchInput.classList.toggle('search-disabled', !searchable);
+        if (!searchable) {
+          document.getElementById('detail-panel').classList.add('hidden');
+          if (uiSearchQuery) {
+            searchInput.value = '';
+            uiSearchQuery = '';
+            clearBtn.classList.add('hidden');
+            filterTree('');
+            filterTimeline('');
+          }
+        }
+      }
 
       searchInput.addEventListener('input', (e) => {
         uiSearchQuery = e.target.value.toLowerCase().trim();

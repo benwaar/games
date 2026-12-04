@@ -2,6 +2,7 @@
 
 import sys
 import os
+import argparse
 
 # Resolve dist dir relative to this file
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -58,7 +59,10 @@ def build_negative_edges(edge_index: torch.Tensor, num_nodes: int, num_neg: int)
 
 
 def train(epochs: int = 200, print_every: int = 50):
-    data = load_graph(DIST_DIR)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--no-text', action='store_true')
+    args = parser.parse_args()
+    data = load_graph(DIST_DIR, text_features=not args.no_text)
 
     # Make undirected so GCN message passing flows both ways
     data.edge_index = to_undirected(data.edge_index, num_nodes=data.num_nodes)

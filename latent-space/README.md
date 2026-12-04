@@ -57,11 +57,3 @@ search → curate → fetch → condense → build → gap analysis
 - GitHub Pages (via music repo `docs/latent-space/`)
 - Future: PyTorch Geometric for GNN experiments
 
-## Sibling projects
-
-| Project | Relationship |
-|---------|-------------|
-| [lipu](../lipu/) | RL, distillation — explainers feed gap analysis |
-| [akesi](../akesi/) | Decision trees, boosting, classic ML — explainers feed gap analysis |
-| [shared explainers](../explainers/) | Python, PyTorch, training fundamentals |
-| music (GitHub Pages host) | signal-hunt/chant/beepers explainers |

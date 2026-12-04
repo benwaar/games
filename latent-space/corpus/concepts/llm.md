@@ -5,7 +5,6 @@ date: 2024-01
 tags: [architecture, nlp, generative, foundations]
 requires: [transformers, attention, embeddings]
 relates: [self-supervised-learning, transfer-learning]
-status: learning
 summary: Transformer models trained on massive text corpora that can generate, reason, and use tools.
 ---
 

@@ -4,7 +4,6 @@ title: Neural Networks
 date: 2024-01
 tags: [fundamentals, architecture, foundations, games, music]
 requires: []
-status: solid
 summary: The building block — layers of connected nodes that learn patterns from data.
 ---
 

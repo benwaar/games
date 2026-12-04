@@ -4,7 +4,6 @@ title: Embeddings
 date: 2024-01
 tags: [fundamentals, representation, foundations, games, music]
 requires: [neural-networks]
-status: solid
 summary: Turning things (words, images, concepts) into vectors that capture meaning.
 ---
 

@@ -5,19 +5,39 @@
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
-import { readCorpusDir, inferMastery, MASTERY_LABELS, type MasteryLevel } from '../scripts/lib/corpus.js';
-import { scanAllExplainers } from '../scripts/lib/explainers.js';
+import { readCorpusDir, inferMastery, describeMastery, MASTERY_LABELS, type MasteryLevel } from '../scripts/lib/corpus.js';
+import { scanAllExplainers, explainerMatchesConcept } from '../scripts/lib/explainers.js';
 
 const ROOT = join(import.meta.dirname, '..');
 const CORPUS_DIR = join(ROOT, 'corpus');
 const DIST_DIR = join(ROOT, 'dist');
 const GAMES_ROOT = join(ROOT, '..');
 const MUSIC_ROOT = join(GAMES_ROOT, '..', 'music');
+const TPP_ROOT = join(GAMES_ROOT, '..', 'tpp');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
+
+const GITHUB_REPOS: Record<string, { base: string; root: string }> = {
+  shared:  { base: 'https://github.com/benwaar/games/blob/main', root: GAMES_ROOT },
+  lipu:    { base: 'https://github.com/benwaar/games/blob/main', root: GAMES_ROOT },
+  akesi:   { base: 'https://github.com/benwaar/games/blob/main', root: GAMES_ROOT },
+  tpp:     { base: 'https://github.com/benwaar/tpp/blob/main', root: TPP_ROOT },
+};
+
+function explainerUrl(e: { project: string; file: string }): string | undefined {
+  const musicPrefix = 'music/';
+  if (e.project.startsWith(musicPrefix)) {
+    const relPath = e.file.slice(MUSIC_ROOT.length + 1);
+    return `https://github.com/benwaar/music/blob/main/${relPath}`;
+  }
+  const repo = GITHUB_REPOS[e.project];
+  if (!repo) return undefined;
+  const relPath = e.file.slice(repo.root.length + 1);
+  return `${repo.base}/${relPath}`;
+}
 
 function buildGraph(concepts, timeline) {
   // Gather evidence for mastery inference
-  const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT);
+  const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT);
   const quizConcepts = new Set<string>();
   if (existsSync(QUIZ_DIR)) {
     for (const file of readdirSync(QUIZ_DIR).filter(f => f.endsWith('.json'))) {
@@ -30,17 +50,18 @@ function buildGraph(concepts, timeline) {
 
   const nodes = concepts.map(c => {
     const matchedExplainers = explainers.filter(e =>
-      e.title.toLowerCase() === c.title.toLowerCase() ||
-      e.title.toLowerCase().includes(c.id.toLowerCase()) ||
-      c.id.toLowerCase().includes(e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
+      explainerMatchesConcept(e, c.id, c.title)
     );
+    const projectNames = [...new Set(matchedExplainers.map(e => e.project))];
     const evidence = {
       hasCorpusBody: (c.body || '').trim().length > 100,
       hasExplainer: matchedExplainers.length > 0,
       hasQuiz: quizConcepts.has(c.id),
       explainerCount: matchedExplainers.length,
+      distinctProjects: projectNames.length,
+      projectNames,
     };
-    const mastery = inferMastery(c.status, evidence);
+    const mastery = inferMastery(evidence);
 
     return {
       id: c.id,
@@ -51,9 +72,11 @@ function buildGraph(concepts, timeline) {
       relates: c.relates || [],
       status: MASTERY_LABELS[mastery],
       mastery,
+      masteryReason: describeMastery(mastery, evidence),
       summary: c.summary || '',
       type: 'concept',
       source: c.source,
+      explainers: matchedExplainers.map(e => ({ project: e.project, title: e.title, url: explainerUrl(e) })),
     };
   });
 
@@ -87,7 +110,16 @@ function buildGraph(concepts, timeline) {
     }
   }
 
-  return { nodes, edges, built: new Date().toISOString() };
+  const allExplainers = explainers.map(e => ({
+    project: e.project,
+    title: e.title,
+    url: explainerUrl(e),
+    concepts: concepts
+      .filter(c => explainerMatchesConcept(e, c.id, c.title))
+      .map(c => c.id),
+  }));
+
+  return { nodes, edges, explainers: allExplainers, built: new Date().toISOString() };
 }
 
 function buildQuiz() {

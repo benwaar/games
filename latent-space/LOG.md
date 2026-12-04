@@ -1,5 +1,24 @@
 # Session Log
 
+## Session 10 — UI polish, GNN text features, evidence-based mastery (2026-12-04)
+
+Branch: `feature/no-ticket-latent-space-improvements`
+
+### Highlights
+
+1. **Shared right panel** — detail box moved from overlay to persistent right pane, reused across tree, timeline, and explore views. Timeline entries now clickable. Explore quiz gate renders in the shared panel.
+2. **Mobile responsive** — panel overlays full-screen on small viewports, auto-dismisses on view switches.
+3. **GNN text features** — TF-IDF + TruncatedSVD (32 dims) on title+summary. Classification F1: foundations 0.87→0.96, music 0.00→0.71. Class-weighted loss (sqrt inverse frequency, capped 3.0) prevents majority-class collapse.
+4. **Evidence-based solid status** — solid (green) is now automatic: requires explainers from 2+ distinct projects. Removed all manual `status:` overrides from corpus frontmatter. Detail panel shows reason text ("Applied in music/bloom, music/prism, tpp").
+5. **Status merge fix** — quiz progress can only promote nodes, never demote (takes max of quiz vs corpus status).
+
+### Stats
+
+- 64 nodes (46 concepts, 18 timeline), 131 edges
+- 5 solid (green): agents, cnn, evaluation, mel-spectrograms, training-loop
+- 22 applied, 19 learning, 18 timeline
+- GNN: 41-dim features (9 structural + 32 text), music cluster purity 100%
+
 ## Session 9 — Final Tidy + Deploy Setup (2026-12-02)
 
 Branch: `feature/no-ticket-latent-space`

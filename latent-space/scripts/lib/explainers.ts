@@ -29,7 +29,35 @@ function scanDir(dir: string, project: string): ExplainerEntry[] {
     });
 }
 
-export function scanAllExplainers(gamesRoot: string, musicRoot?: string): ExplainerEntry[] {
+function slugify(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function stripPrefix(title: string): string {
+  return title.replace(/^(phase|session|part|step)\s*\d+\s*[—–:-]\s*/i, '');
+}
+
+function normalize(text: string): string {
+  return text.toLowerCase().replace(/s$/, '');
+}
+
+export function explainerMatchesConcept(explainer: ExplainerEntry, conceptId: string, conceptTitle: string): boolean {
+  const eTitle = explainer.title.toLowerCase();
+  const eStripped = stripPrefix(eTitle);
+  const eSlug = slugify(eStripped);
+  const cId = conceptId.toLowerCase();
+  const cTitle = conceptTitle.toLowerCase();
+
+  if (eTitle === cTitle) return true;
+  if (eStripped === cTitle) return true;
+  if (eTitle.includes(cId)) return true;
+  if (eSlug.includes(cId)) return true;
+  if (normalize(eSlug).includes(normalize(cId))) return true;
+  if (cId.includes(eSlug)) return true;
+  return false;
+}
+
+export function scanAllExplainers(gamesRoot: string, musicRoot?: string, tppRoot?: string): ExplainerEntry[] {
   const entries: ExplainerEntry[] = [];
 
   entries.push(...scanDir(join(gamesRoot, 'explainers'), 'shared'));
@@ -43,6 +71,10 @@ export function scanAllExplainers(gamesRoot: string, musicRoot?: string): Explai
         entries.push(...scanDir(explDir, `music/${project}`));
       }
     }
+  }
+
+  if (tppRoot && existsSync(tppRoot)) {
+    entries.push(...scanDir(join(tppRoot, 'explainers'), 'tpp'));
   }
 
   return entries;

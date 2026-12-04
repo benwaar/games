@@ -2,9 +2,8 @@
 id: agents
 title: AI Agents
 date: 2025-01
-tags: [technique, tools, reasoning, foundations]
+tags: [technique, tools, reasoning, foundations, systems]
 requires: [llm]
-status: learning
 summary: LLMs that can plan, use tools, and take actions in loops to accomplish goals.
 ---
 

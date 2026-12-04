@@ -4,7 +4,6 @@ title: Attention Mechanism
 date: 2024-01
 tags: [fundamentals, architecture, foundations]
 requires: [neural-networks, embeddings]
-status: learning
 summary: How models learn to focus on the relevant parts of their input.
 ---
 

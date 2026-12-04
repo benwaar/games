@@ -1,9 +1,11 @@
 """
 Link prediction on the latent-space knowledge graph.
-GCN encoder (9 → 32 → 16) + inner product decoder (GAE).
+GCN encoder (in_channels → 32 → 16) + inner product decoder (GAE).
 """
 
 import sys
+import os
+import argparse
 import json
 import torch
 import torch.nn.functional as F
@@ -19,8 +21,14 @@ from sklearn.metrics import (
 sys.path.insert(0, ".")
 from load_graph import load_graph  # noqa: E402
 
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+DIST_DIR = os.path.join(SCRIPT_DIR, "..", "dist")
+
 # ── 1. Load & make undirected ──────────────────────────────────────────────────
-data = load_graph()
+parser = argparse.ArgumentParser()
+parser.add_argument('--no-text', action='store_true')
+args = parser.parse_args()
+data = load_graph(DIST_DIR, text_features=not args.no_text)
 print(f"Loaded graph: {data.num_nodes} nodes, {data.num_edges} edges (directed)")
 
 to_undirected = ToUndirected()
@@ -59,7 +67,7 @@ def decode(z: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
     return (z[edge_index[0]] * z[edge_index[1]]).sum(dim=-1)
 
 
-model = GCNEncoder(in_channels=9, hidden=32, out=16)
+model = GCNEncoder(in_channels=data.x.shape[1], hidden=32, out=16)
 optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
 

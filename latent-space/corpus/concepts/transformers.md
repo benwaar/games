@@ -4,7 +4,6 @@ title: Transformers
 date: 2024-01
 tags: [architecture, nlp, attention, foundations]
 requires: [neural-networks, embeddings, attention]
-status: learning
 summary: The architecture behind LLMs — processes sequences in parallel using attention.
 ---
 

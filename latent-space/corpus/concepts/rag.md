@@ -2,9 +2,8 @@
 id: rag
 title: Retrieval-Augmented Generation
 date: 2024-03
-tags: [technique, nlp, search, foundations]
+tags: [technique, nlp, search, foundations, systems, tools]
 requires: [llm, embeddings]
-status: learning
 summary: Ground LLM responses in retrieved documents — reduces hallucination, adds fresh knowledge.
 ---
 

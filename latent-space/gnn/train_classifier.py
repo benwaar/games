@@ -1,11 +1,13 @@
 """
-Node classification: predict domain tags from structural features only.
+Node classification: predict domain tags from structural (+ optional text) features.
 
 Input:  indices 0-4 (type, status, degree_in, degree_out, date_year)
+        indices 9+  (text embeddings, 32 dims — when --no-text is NOT set)
 Labels: indices 5-8 (tag_foundations, tag_games, tag_music, tag_deployment)
 Model:  2-layer GCN → Linear → sigmoid (multi-label, BCEWithLogitsLoss)
 """
 
+import argparse
 import json
 import os
 import sys
@@ -26,10 +28,16 @@ FEATURE_INDICES = list(range(5))
 
 HIDDEN1 = 32
 HIDDEN2 = 16
-EPOCHS = 300
 PRINT_EVERY = 50
 TRAIN_RATIO = 0.8
 SEED = 42
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--no-text', action='store_true', help='Use structural features only')
+    parser.add_argument('--epochs', type=int, default=500)
+    return parser.parse_args()
 
 
 # ---------------------------------------------------------------------------
@@ -80,16 +88,28 @@ def exact_match_accuracy(preds: torch.Tensor, labels: torch.Tensor) -> float:
 # ---------------------------------------------------------------------------
 
 def main():
+    args = parse_args()
+
     print("Loading graph…")
-    data = load_graph()
+    data = load_graph(text_features=not args.no_text)
 
     # Make undirected
     data.edge_index = to_undirected(data.edge_index, num_nodes=data.num_nodes)
     print(f"Nodes: {data.num_nodes}  |  Edges (undirected): {data.num_edges}")
 
-    # Features (structural only) and labels (domain tags)
-    x = data.x[:, FEATURE_INDICES]                   # [N, 5]
+    # Labels are always the domain tag columns (indices 5-8 of original 9 structural features)
     y = data.x[:, LABEL_INDICES].float()              # [N, 4]  (0/1 multi-label)
+
+    # Features: structural (0-4) + optional text (9 onwards)
+    structural = data.x[:, FEATURE_INDICES]           # [N, 5]
+    if data.x.shape[1] > 9 and not args.no_text:
+        text_feats = data.x[:, 9:]                    # text embeddings start at column 9
+        x = torch.cat([structural, text_feats], dim=1)
+        print(f"Features: {structural.shape[1]} structural + {text_feats.shape[1]} text = {x.shape[1]} total")
+    else:
+        x = structural
+        print(f"Features: {x.shape[1]} structural only")
+
     edge_index = data.edge_index
 
     num_nodes = data.num_nodes
@@ -105,15 +125,21 @@ def main():
         pos = int(y[:, i].sum().item())
         print(f"  {name:14s}: {pos}/{num_nodes} positive ({100*pos/num_nodes:.1f}%)")
 
+    # Compute class weights — sqrt of inverse frequency for gentler rebalancing
+    pos_counts = y.sum(dim=0)
+    neg_counts = y.shape[0] - pos_counts
+    pos_weight = (neg_counts / pos_counts.clamp(min=1)).sqrt().clamp(max=3.0)
+    print(f"\nClass weights (pos_weight): {dict(zip(DOMAIN_NAMES, pos_weight.tolist()))}")
+
     # Model
-    model = GCNClassifier(in_channels=len(FEATURE_INDICES), num_classes=num_classes)
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=5e-4)
-    criterion = torch.nn.BCEWithLogitsLoss()
+    model = GCNClassifier(in_channels=x.shape[1], num_classes=num_classes)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.005, weight_decay=5e-4)
+    criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
     # Training loop
     print("\nTraining…")
     losses = []
-    for epoch in range(1, EPOCHS + 1):
+    for epoch in range(1, args.epochs + 1):
         model.train()
         optimizer.zero_grad()
         logits = model(x, edge_index)                 # [N, 4]

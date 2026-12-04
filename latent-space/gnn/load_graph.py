@@ -1,12 +1,14 @@
 """Load exported CSVs into a PyTorch Geometric Data object."""
 
 import json
+import os
+import sys
 import pandas as pd
 import torch
 from torch_geometric.data import Data
 
 
-def load_graph(dist_dir: str = "../dist") -> Data:
+def load_graph(dist_dir: str = "../dist", text_features: bool = True) -> Data:
     nodes = pd.read_csv(f"{dist_dir}/nodes.csv")
     edges = pd.read_csv(f"{dist_dir}/edges.csv", comment="#")
 
@@ -26,6 +28,14 @@ def load_graph(dist_dir: str = "../dist") -> Data:
     ]
     x = torch.tensor(nodes[feature_cols].values, dtype=torch.float)
 
+    if text_features:
+        text_path = os.path.join(dist_dir, 'text_embeddings.pt')
+        if os.path.exists(text_path):
+            text_emb = torch.load(text_path, weights_only=True)
+            assert text_emb.shape[0] == x.shape[0], f"Text embedding count {text_emb.shape[0]} != node count {x.shape[0]}"
+            x = torch.cat([x, text_emb], dim=1)
+            print(f"  Loaded text embeddings: {text_emb.shape[1]} dims → total features: {x.shape[1]}")
+
     # Node IDs for reference
     node_ids = nodes["id"].tolist()
 
@@ -37,7 +47,8 @@ def load_graph(dist_dir: str = "../dist") -> Data:
 
 
 if __name__ == "__main__":
-    data = load_graph()
+    use_text = '--no-text' not in sys.argv
+    data = load_graph(text_features=use_text)
     print(f"Nodes: {data.num_nodes}")
     print(f"Edges: {data.num_edges}")
     print(f"Node features: {data.x.shape}")

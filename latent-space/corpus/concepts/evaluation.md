@@ -2,7 +2,7 @@
 id: evaluation
 title: Model Evaluation
 date: 2024-01
-tags: [fundamentals, technique, foundations, games, music]
+tags: [fundamentals, technique, foundations, games, music, systems]
 requires: [neural-networks, loss-functions]
 status: gap
 summary: How to measure whether a model actually learned something useful — metrics, splits, and common traps.

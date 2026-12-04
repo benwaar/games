@@ -7,16 +7,17 @@
 import { join } from 'path';
 import { readdirSync, readFileSync, existsSync } from 'fs';
 import { readAllCorpus, inferMastery, MASTERY_LABELS, type CorpusEntry, type MasteryLevel, type MasteryEvidence } from './lib/corpus.js';
-import { scanAllExplainers, type ExplainerEntry } from './lib/explainers.js';
+import { scanAllExplainers, explainerMatchesConcept, type ExplainerEntry } from './lib/explainers.js';
 
 const ROOT = join(import.meta.dirname, '..');
 const GAMES_ROOT = join(ROOT, '..');
 const MUSIC_ROOT = join(GAMES_ROOT, '..', 'music');
+const TPP_ROOT = join(GAMES_ROOT, '..', 'tpp');
 const CORPUS_DIR = join(ROOT, 'corpus');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 
 const corpus = readAllCorpus(CORPUS_DIR);
-const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT);
+const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT);
 
 const concepts = corpus.filter(e => e.type === 'concept');
 const timeline = corpus.filter(e => e.type === 'timeline');
@@ -36,11 +37,7 @@ if (existsSync(QUIZ_DIR)) {
 const explainerTopics = new Set(explainers.map(e => e.title.toLowerCase()));
 
 function conceptHasExplainer(c: CorpusEntry): ExplainerEntry[] {
-  return explainers.filter(e =>
-    e.title.toLowerCase() === c.title.toLowerCase() ||
-    e.title.toLowerCase().includes(c.id.toLowerCase()) ||
-    c.id.toLowerCase().includes(e.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
-  );
+  return explainers.filter(e => explainerMatchesConcept(e, c.id, c.title));
 }
 
 function hasSubstantialBody(c: CorpusEntry): boolean {
@@ -57,15 +54,18 @@ interface ConceptMastery {
 
 const masteryResults: ConceptMastery[] = concepts.map(c => {
   const matched = conceptHasExplainer(c);
+  const projectNames = [...new Set(matched.map(e => e.project))];
   const evidence: MasteryEvidence = {
     hasCorpusBody: hasSubstantialBody(c),
     hasExplainer: matched.length > 0,
     hasQuiz: quizConcepts.has(c.id),
     explainerCount: matched.length,
+    distinctProjects: projectNames.length,
+    projectNames,
   };
   return {
     concept: c,
-    mastery: inferMastery(c.status, evidence),
+    mastery: inferMastery(evidence),
     evidence,
     matchedExplainers: matched,
   };

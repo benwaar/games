@@ -97,18 +97,23 @@ export interface MasteryEvidence {
   hasExplainer: boolean;
   hasQuiz: boolean;
   explainerCount: number;
+  distinctProjects: number;
+  projectNames: string[];
 }
 
-export function inferMastery(status: string | undefined, evidence: MasteryEvidence): MasteryLevel {
-  if (status === 'solid') return 3;
+export function inferMastery(evidence: MasteryEvidence): MasteryLevel {
+  const { hasCorpusBody, hasExplainer, hasQuiz, distinctProjects } = evidence;
 
-  const { hasCorpusBody, hasExplainer, hasQuiz } = evidence;
-
-  // applied: has a matching explainer from project work
+  if (distinctProjects >= 2) return 3;
   if (hasExplainer) return 2;
-
-  // learning: has corpus write-up or quiz (reference material, not hands-on)
-  if (hasCorpusBody || hasQuiz || status === 'learning') return 1;
+  if (hasCorpusBody || hasQuiz) return 1;
 
   return 0;
+}
+
+export function describeMastery(level: MasteryLevel, evidence: MasteryEvidence): string {
+  if (level === 3) return `Applied in ${evidence.projectNames.join(', ')}`;
+  if (level === 2) return `Explainer in ${evidence.projectNames.join(', ')}`;
+  if (level === 1) return evidence.hasCorpusBody ? 'Has corpus write-up' : 'Has quiz questions';
+  return 'No coverage yet';
 }

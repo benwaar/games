@@ -8,6 +8,7 @@ const root = join(__dirname, '..');
 interface GraphNode {
   id: string;
   title: string;
+  summary?: string;
   date?: string;
   tags?: string[];
   status?: string;
@@ -79,6 +80,7 @@ function main() {
     'idx',
     'id',
     'title',
+    'summary',
     'type',
     'status',
     'degree_in',
@@ -93,7 +95,8 @@ function main() {
     const year = extractYear(n.date);
     const tagBits = DOMAIN_TAGS.map(t => (n.tags?.includes(t) ? 1 : 0));
     const title = `"${n.title.replace(/"/g, '""')}"`;
-    return [i, n.id, title, typeEnc, statusEnc, degreeIn[i], degreeOut[i], year, ...tagBits].join(',');
+    const summary = `"${(n.summary ?? '').replace(/"/g, '""')}"`;
+    return [i, n.id, title, summary, typeEnc, statusEnc, degreeIn[i], degreeOut[i], year, ...tagBits].join(',');
   });
 
   const nodesCsv = [nodeHeader, ...nodeRows].join('\n');
