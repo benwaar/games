@@ -12,8 +12,8 @@ const ROOT = join(import.meta.dirname, '..');
 const CORPUS_DIR = join(ROOT, 'corpus');
 const DIST_DIR = join(ROOT, 'dist');
 const GAMES_ROOT = join(ROOT, '..');
-const MUSIC_ROOT = join(GAMES_ROOT, '..', 'music');
-const TPP_ROOT = join(GAMES_ROOT, '..', 'tpp');
+const MUSIC_ROOT = process.env.MUSIC_ROOT || join(GAMES_ROOT, '..', 'music');
+const TPP_ROOT = process.env.TPP_ROOT || join(GAMES_ROOT, '..', 'tpp');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 
 const GITHUB_REPOS: Record<string, { base: string; root: string }> = {

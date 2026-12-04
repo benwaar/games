@@ -11,8 +11,8 @@ import { scanAllExplainers, explainerMatchesConcept, type ExplainerEntry } from 
 
 const ROOT = join(import.meta.dirname, '..');
 const GAMES_ROOT = join(ROOT, '..');
-const MUSIC_ROOT = join(GAMES_ROOT, '..', 'music');
-const TPP_ROOT = join(GAMES_ROOT, '..', 'tpp');
+const MUSIC_ROOT = process.env.MUSIC_ROOT || join(GAMES_ROOT, '..', 'music');
+const TPP_ROOT = process.env.TPP_ROOT || join(GAMES_ROOT, '..', 'tpp');
 const CORPUS_DIR = join(ROOT, 'corpus');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 

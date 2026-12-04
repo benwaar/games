@@ -32,13 +32,13 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: benwaar/music
-          path: ../music
+          path: _sibling/music
 
       - name: Checkout tpp repo (sibling — explainers feed mastery inference)
         uses: actions/checkout@v4
         with:
           repository: benwaar/tpp
-          path: ../tpp
+          path: _sibling/tpp
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -76,6 +76,9 @@ jobs:
           npm ci
           npx tsx src/build.ts
           cp src/index.html src/styles.css src/favicon.png dist/
+        env:
+          MUSIC_ROOT: ${{ github.workspace }}/_sibling/music
+          TPP_ROOT: ${{ github.workspace }}/_sibling/tpp
 
       # --- Merge into single site ---
       - name: Assemble site
