@@ -4,7 +4,7 @@
   "description": "AI knowledge tree — explore, learn, play",
   "type": "module",
   "scripts": {
-    "build": "npx tsx src/build.ts && cp src/index.html src/styles.css src/favicon.png dist/",
+    "build": "npx tsx src/build.ts && cp src/index.html src/styles.css src/favicon.svg dist/",
     "search": "npx tsx scripts/search.ts",
     "condense": "npx tsx scripts/fetch-and-condense.ts",
     "gaps": "npx tsx scripts/gap-analysis.ts",

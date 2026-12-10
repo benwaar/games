@@ -1,38 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
+
 :root {
-  --bg: #0a0a0f;
-  --bg-surface: #12121a;
-  --text: #e0e0e8;
-  --text-muted: #8888a0;
-  --accent: #7c5cfc;
-  --accent-dim: #5a3fd4;
-  --green: #34d399;
-  --amber: #fbbf24;
-  --red: #f87171;
-  --blue: #60a5fa;
-  --edge: #333350;
+  --bg: #f4f4f4;
+  --bg-surface: #ececec;
+  --text: #111111;
+  --text-muted: #4b5563;
+  --accent: #6344e0;
+  --accent-dim: #4e35b8;
+  --green: #16a76a;
+  --amber: #d49b08;
+  --red: #dc4444;
+  --blue: #3b82f6;
+  --edge: #d0d0de;
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.12);
   --radius: 8px;
+  color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #f5f5f7;
-    --bg-surface: #ffffff;
-    --text: #1a1a2e;
-    --text-muted: #6b6b80;
-    --accent: #6344e0;
-    --accent-dim: #4e35b8;
-    --green: #16a76a;
-    --amber: #d49b08;
-    --red: #dc4444;
-    --blue: #3b82f6;
-    --edge: #d0d0de;
+    --bg: #111111;
+    --bg-surface: #181818;
+    --text: #ececec;
+    --text-muted: #b8b8b8;
+    --accent: #7c5cfc;
+    --accent-dim: #5a3fd4;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --edge: #333350;
+    --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
   }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 16px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 100;
+  border-radius: 0 0 4px 4px;
+}
+
+.skip-link:focus {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Lexend', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -67,21 +97,23 @@ header h1 {
 }
 
 #view-toggle button {
-  background: var(--bg-surface);
+  background: transparent;
   color: var(--text-muted);
-  border: 1px solid var(--edge);
+  border: 1.5px solid var(--text-muted);
   padding: 0.4rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 0.85rem;
-  transition: all 0.2s;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 #view-toggle button.active,
 #view-toggle button:hover {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 #view-toggle button[data-view="quiz"].active,
 #view-toggle button[data-view="explore"].active,
@@ -89,9 +121,9 @@ header h1 {
 #view-toggle button[data-view="quiz"]:hover,
 #view-toggle button[data-view="explore"]:hover,
 #view-toggle button[data-view="challenge"]:hover {
-  background: var(--green);
+  background-color: var(--green);
   border-color: var(--green);
-  color: #0a0a0f;
+  color: #111111;
 }
 
 main {
@@ -542,19 +574,24 @@ a.explainer-chip:hover {
 button#start-quiz,
 button#quiz-next,
 button#quiz-restart {
-  background: var(--accent);
-  color: white;
-  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--text-muted);
   padding: 0.6rem 1.5rem;
-  border-radius: var(--radius);
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 button#start-quiz:hover,
 button#quiz-next:hover,
 button#quiz-restart:hover {
-  background: var(--accent-dim);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 
 .hidden {
@@ -796,26 +833,32 @@ button#quiz-restart:hover {
   align-items: center;
 }
 .explore-start-btn {
-  background: var(--accent);
-  color: white;
-  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--text-muted);
   padding: 0.65rem 1.75rem;
-  border-radius: var(--radius);
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 0.95rem;
-  transition: background 0.2s;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   min-width: 220px;
 }
 .explore-start-btn:hover {
-  background: var(--accent-dim);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 .explore-start-btn.secondary {
-  background: var(--bg-surface);
-  color: var(--text);
-  border: 1px solid var(--edge);
+  color: var(--text-muted);
+  border-color: var(--edge);
+  background: transparent;
 }
 .explore-start-btn.secondary:hover {
-  border-color: var(--accent);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 
 @media (max-width: 768px) {
@@ -841,6 +884,32 @@ button#quiz-restart:hover {
 }
 
 /* Spaced repetition */
+.diff-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--text-muted);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.diff-btn:hover {
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
+}
+
+.diff-btn.active {
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
+}
+
 .diff-btn-review {
   border-color: var(--amber) !important;
   color: var(--amber) !important;
@@ -890,20 +959,23 @@ button#quiz-restart:hover {
 
 #challenge-start-btn,
 #challenge-restart-btn {
-  background: var(--accent);
-  color: white;
-  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--text-muted);
   padding: 0.75rem 2rem;
-  border-radius: var(--radius);
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  transition: background 0.2s;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 #challenge-start-btn:hover,
 #challenge-restart-btn:hover {
-  background: var(--accent-dim);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 
 #challenge-hud {
@@ -1105,7 +1177,7 @@ button#quiz-restart:hover {
 
 .mastery-reason {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--text-muted);
   margin: -0.25rem 0 0.5rem;
 }
 
@@ -1157,19 +1229,21 @@ button#quiz-restart:hover {
 #export-btn {
   background: transparent;
   color: var(--text-muted);
-  border: 1px solid var(--edge);
+  border: 1.5px solid var(--text-muted);
   padding: 0.3rem 0.8rem;
-  border-radius: var(--radius);
+  border-radius: 4px;
   cursor: pointer;
   font-size: 0.75rem;
-  transition: all 0.2s;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   margin-left: auto;
 }
 
 #export-btn:hover {
-  color: var(--text);
-  border-color: var(--text-muted);
-  background: var(--bg-surface);
+  border-color: var(--text);
+  color: var(--bg);
+  background-color: var(--text);
 }
 /* === END PROGRESS EXPORT === */
 /* === END CONCEPT MASTERY === */

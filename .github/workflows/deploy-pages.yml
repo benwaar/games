@@ -7,8 +7,10 @@ on:
       - 'jupyterlite/**'
       - 'lipu/src/**'
       - 'lipu/pyproject.toml'
-      - 'latent-space/src/**'
-      - 'latent-space/corpus/**'
+      - 'latent-space/**'
+      - 'explainers/**'
+      - 'lipu/explainers/**'
+      - 'akesi/explainers/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -75,7 +77,7 @@ jobs:
           cd latent-space
           npm ci
           npx tsx src/build.ts
-          cp src/index.html src/styles.css src/favicon.png dist/
+          cp src/index.html src/styles.css src/favicon.svg dist/
         env:
           MUSIC_ROOT: ${{ github.workspace }}/_sibling/music
           TPP_ROOT: ${{ github.workspace }}/_sibling/tpp
