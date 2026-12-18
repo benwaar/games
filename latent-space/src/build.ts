@@ -14,6 +14,7 @@ const DIST_DIR = join(ROOT, 'dist');
 const GAMES_ROOT = join(ROOT, '..');
 const MUSIC_ROOT = process.env.MUSIC_ROOT || join(GAMES_ROOT, '..', 'music');
 const TPP_ROOT = process.env.TPP_ROOT || join(GAMES_ROOT, '..', 'tpp');
+const ART_ROOT = process.env.ART_ROOT || join(GAMES_ROOT, '..', 'art');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 
 const GITHUB_REPOS: Record<string, { base: string; root: string }> = {
@@ -29,6 +30,10 @@ function explainerUrl(e: { project: string; file: string }): string | undefined 
     const relPath = e.file.slice(MUSIC_ROOT.length + 1);
     return `https://github.com/benwaar/music/blob/main/${relPath}`;
   }
+  if (e.project.startsWith('art/')) {
+    const relPath = e.file.slice(ART_ROOT.length + 1);
+    return `https://github.com/benwaar/art/blob/main/${relPath}`;
+  }
   const repo = GITHUB_REPOS[e.project];
   if (!repo) return undefined;
   const relPath = e.file.slice(repo.root.length + 1);
@@ -37,7 +42,7 @@ function explainerUrl(e: { project: string; file: string }): string | undefined 
 
 function buildGraph(concepts, timeline) {
   // Gather evidence for mastery inference
-  const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT);
+  const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT, ART_ROOT);
   const quizConcepts = new Set<string>();
   if (existsSync(QUIZ_DIR)) {
     for (const file of readdirSync(QUIZ_DIR).filter(f => f.endsWith('.json'))) {

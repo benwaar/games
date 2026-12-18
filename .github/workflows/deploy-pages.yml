@@ -42,6 +42,12 @@ jobs:
           repository: benwaar/tpp
           path: _sibling/tpp
 
+      - name: Checkout art repo (sibling — explainers feed mastery inference)
+        uses: actions/checkout@v4
+        with:
+          repository: benwaar/art
+          path: _sibling/art
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -81,6 +87,7 @@ jobs:
         env:
           MUSIC_ROOT: ${{ github.workspace }}/_sibling/music
           TPP_ROOT: ${{ github.workspace }}/_sibling/tpp
+          ART_ROOT: ${{ github.workspace }}/_sibling/art
 
       # --- Merge into single site ---
       - name: Assemble site

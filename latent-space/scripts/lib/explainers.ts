@@ -57,7 +57,7 @@ export function explainerMatchesConcept(explainer: ExplainerEntry, conceptId: st
   return false;
 }
 
-export function scanAllExplainers(gamesRoot: string, musicRoot?: string, tppRoot?: string): ExplainerEntry[] {
+export function scanAllExplainers(gamesRoot: string, musicRoot?: string, tppRoot?: string, artRoot?: string): ExplainerEntry[] {
   const entries: ExplainerEntry[] = [];
 
   entries.push(...scanDir(join(gamesRoot, 'explainers'), 'shared'));
@@ -75,6 +75,15 @@ export function scanAllExplainers(gamesRoot: string, musicRoot?: string, tppRoot
 
   if (tppRoot && existsSync(tppRoot)) {
     entries.push(...scanDir(join(tppRoot, 'explainers'), 'tpp'));
+  }
+
+  if (artRoot && existsSync(artRoot)) {
+    for (const project of readdirSync(artRoot)) {
+      const explDir = join(artRoot, project, 'explainers');
+      if (existsSync(explDir)) {
+        entries.push(...scanDir(explDir, `art/${project}`));
+      }
+    }
   }
 
   return entries;

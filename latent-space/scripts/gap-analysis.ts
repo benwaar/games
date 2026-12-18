@@ -13,11 +13,12 @@ const ROOT = join(import.meta.dirname, '..');
 const GAMES_ROOT = join(ROOT, '..');
 const MUSIC_ROOT = process.env.MUSIC_ROOT || join(GAMES_ROOT, '..', 'music');
 const TPP_ROOT = process.env.TPP_ROOT || join(GAMES_ROOT, '..', 'tpp');
+const ART_ROOT = process.env.ART_ROOT || join(GAMES_ROOT, '..', 'art');
 const CORPUS_DIR = join(ROOT, 'corpus');
 const QUIZ_DIR = join(CORPUS_DIR, 'quiz');
 
 const corpus = readAllCorpus(CORPUS_DIR);
-const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT);
+const explainers = scanAllExplainers(GAMES_ROOT, MUSIC_ROOT, TPP_ROOT, ART_ROOT);
 
 const concepts = corpus.filter(e => e.type === 'concept');
 const timeline = corpus.filter(e => e.type === 'timeline');
