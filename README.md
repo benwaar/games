@@ -16,9 +16,9 @@ Hands-on machine learning and game AI projects — understanding algorithms by b
 
 Akesi and Lipu are being developed further as games in the [Aerythen](https://aerythen.com) universe — a Command Line Punk world created by [David Benoy](https://aerythen.com).
 
-* 🎮 **Play the Lipu demo:** [Aerythen Interactive Demo](https://aerythen.com/demo)
-* 🎵 **Listen to the Soundtrack:** [Aerythen Soundtrack](https://song.link/jtmzgwknhjt8g)
-* 📖 **Read the novel:** [Lipu — An Aerythen Novel](https://mybook.to/utala)
+* 🎮 **Play the game demos:** [Aerythen Interactive Demos](https://aerythen.com/demo)
+* 🎵 **Listen to the Soundtrack:** [Aerythen Soundtrack on Youtube](https://www.youtube.com/playlist?list=PLe2TLIwlkcHA)
+* 📖 **Read the novel:** [Utala — An Aerythen Novel](https://mybook.to/utala)
 
 ---
 
@@ -48,7 +48,7 @@ Four enemy types, each driven by a different ML model trained in Python and dist
 
 ## Latent Space
 
-A knowledge graph that grows into a Graph Neural Network study. **[Try it live →](https://benwaar.github.io/games/latent-space/)**
+An AI quiz game based on a knowledge graph that grows into a Graph Neural Network study. **[Try it live →](https://benwaar.github.io/games/latent-space/)**
 
 `D3.js` · `TypeScript` · `knowledge graph` · `GNN` · `PyTorch Geometric` · `spaced repetition`
 
